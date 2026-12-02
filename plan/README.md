@@ -84,6 +84,7 @@ Error shape (all errors):
 | 2026-12-03 | Style lab (Editorial / Sticker / Pill) compared live → **kept the original** (Nunito, bordered fields) + field icons + button arrow | Original felt most right; lab removed |
 | 2026-12-03 | Field focus/typing state is **neutral** (ink border, grey halo) — coral/red reserved for errors | A coral active field read like an error |
 | 2026-12-03 | Background blobs **burst out from behind the card** in sync with the headline swoosh, then drift | Signature entrance moment |
+| 2026-12-03 | App page kept **minimal**: welcome headline + "Your account" card (real data from protected `/users/me`); no emoji, no business-themed placeholders | User preference: don't over-mirror their product |
 | 2026-12-02 | Per-email lockout → **later** (note only) | IP throttling covers the brief; per-email added if time allows |
 | 2026-12-02 | Each sub-phase verified manually now; automated in phase 3 | Fast feedback now, regression safety later |
 
