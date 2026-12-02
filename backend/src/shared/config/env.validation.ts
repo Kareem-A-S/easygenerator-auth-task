@@ -99,6 +99,22 @@ export class Env {
   @Min(1)
   THROTTLE_LIMIT = 100;
 
+  /** Stricter limits for brute-force targets (per client IP, per window). */
+  @Transform(toInt)
+  @IsInt()
+  @Min(1000)
+  AUTH_THROTTLE_TTL_MS = 60_000;
+
+  @Transform(toInt)
+  @IsInt()
+  @Min(1)
+  AUTH_SIGNIN_LIMIT = 5;
+
+  @Transform(toInt)
+  @IsInt()
+  @Min(1)
+  AUTH_SIGNUP_LIMIT = 5;
+
   @IsIn(LOG_LEVELS)
   LOG_LEVEL: (typeof LOG_LEVELS)[number] = 'info';
 }

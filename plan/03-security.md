@@ -6,7 +6,7 @@ Every security requirement → what threat it stops → where it lives → how i
 
 | # | Requirement | Threat | Implementation | Test |
 |---|-------------|--------|----------------|------|
-| 1 | **Rate limiting** | Brute-force passwords, credential stuffing, signup spam | `@nestjs/throttler` global 100/min + signin 5/min + signup 3/min per IP; `trust proxy` for real IP | e2e: 6th signin within a minute → 429 |
+| 1 | **Rate limiting** | Brute-force passwords, credential stuffing, signup spam | `@nestjs/throttler` global 100/min + signin 5/min + signup 5/min per IP; `trust proxy` for real IP | e2e: 6th signin within a minute → 429 |
 | 2 | **Data validation** | Garbage/malicious input, mass assignment | BE: `class-validator` DTOs + `whitelist` + `forbidNonWhitelisted` + max lengths + 10kb body limit. FE: zod (UX only — **backend is the authority**) | Unit: DTO rule table. e2e: extra field → 400 |
 | 3 | **CORS** | Other sites calling the API with the user's cookies | Explicit `CORS_ORIGINS` allow-list (required env), `credentials: true`, limited methods. Prod is same-origin via nginx anyway | e2e: `Origin: https://evil.com` → no `Access-Control-Allow-Origin` |
 | 4 | **Injection (SQL → NoSQL)** | `{"email":{"$ne":null}}` operator injection logs in as someone else | Typed DTOs reject objects; Mongoose `sanitizeFilter` + `strictQuery`; repo takes primitives only; ObjectId guard | e2e: operator payload on signin → 400, never 200 |
