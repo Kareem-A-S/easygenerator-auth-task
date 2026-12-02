@@ -55,6 +55,8 @@ npm i -D vitest jsdom @testing-library/react @testing-library/user-event @testin
 | `ProtectedRoute.test.tsx` | anonymous → redirect to `/signin`; loading → spinner; authenticated → renders child |
 | `HomePage.test.tsx` | renders exactly "Welcome to the application."; logout calls API and redirects |
 
+> **Rule (learned 2026-12-03):** automated tests run against their **own** app instance + in-memory Mongo — never against the dev stack. Early integration checks shared the dev backend's rate-limit counter (all local traffic arrives from one Docker bridge IP) and used up the user's sign-in attempts.
+
 ## Manual smoke test (before submission)
 1. `docker compose up --build` from fresh clone.
 2. Sign up with weak password → see checklist; fix → lands on `/app` with welcome text.
