@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+.git
+.gitignore
+*.md
+.env
+.env.local
+test
+**/*.spec.ts
+.agents
+.claude
+AGENTS.md
+CLAUDE.md

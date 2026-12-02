@@ -1,0 +1,14 @@
+@import "./tokens.css";
+@import "./reset.css";
+@import "./typography.css";
+@import "./global.css";
+
+/*
+  Design system contract (strict):
+  1. No UI frameworks (Bootstrap/MUI/Tailwind/etc).
+  2. Colors/spacing/type/radius/shadows: ONLY CSS variables from tokens.css.
+  3. Shared look: ONLY components from @/shared/ui (do not restyle them ad hoc).
+  4. Feature CSS (*.module.css) may layout/compose, never invent new brand colors
+     or one-off button/input looks — extend tokens/primitives instead.
+  5. Raw hex in feature code = violation; add a token first.
+*/
