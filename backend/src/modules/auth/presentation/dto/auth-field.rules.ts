@@ -12,5 +12,12 @@ export const PASSWORD_RULES = {
 export const normalizeEmail = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim().toLowerCase() : value;
 
-export const trimString = ({ value }: { value: unknown }) =>
-  typeof value === 'string' ? value.trim() : value;
+/**
+ * Name: letters only (any alphabet — Unicode \p{L}), words separated by single spaces.
+ * No digits, symbols, punctuation or control characters.
+ */
+export const NAME_PATTERN = /^\p{L}+(?: \p{L}+)*$/u;
+
+/** Trims and collapses runs of whitespace so "  Jane   Doe " becomes "Jane Doe". */
+export const normalizeName = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : value;

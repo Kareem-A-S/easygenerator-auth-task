@@ -73,6 +73,9 @@ Error shape (all errors):
 | 2026-12-02 | `/health` (liveness, no DB) + `/ready` (readiness, Mongo ping) | Orchestrators restart on liveness, route on readiness |
 | 2026-12-02 | Auth limits **5/min sign-in, 5/min sign-up**, env-configurable (`AUTH_SIGNIN_LIMIT`, `AUTH_SIGNUP_LIMIT`, `AUTH_THROTTLE_TTL_MS`) via `AppThrottlerGuard` + `@AuthRateLimit()` | 3/min too tight for shared office IPs; tune per environment without code changes |
 | 2026-12-02 | DB outage → generic 500 after 5s (`serverSelectionTimeoutMS`) | Fair trade-off; `/ready` reports 503 instantly |
+| 2026-12-02 | API accepts **JSON bodies only** (415 otherwise) via `JsonOnlyMiddleware` | Closes login-CSRF: HTML forms can't send JSON; cross-site `fetch` JSON hits the CORS allow-list |
+| 2026-12-02 | Name = **letters only** (any alphabet), single spaces between words | User decision; Unicode `\p{L}` keeps non-Latin names valid |
+| 2026-12-02 | Failed sign-ins logged with email as a security audit trail; **hash in production** | Detect attacks on one account; raw email is personal data |
 | 2026-12-02 | Per-email lockout → **later** (note only) | IP throttling covers the brief; per-email added if time allows |
 | 2026-12-02 | Each sub-phase verified manually now; automated in phase 3 | Fast feedback now, regression safety later |
 

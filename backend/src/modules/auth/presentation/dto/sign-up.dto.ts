@@ -12,7 +12,8 @@ import {
   PASSWORD_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PASSWORD_RULES,
-  trimString,
+  NAME_PATTERN,
+  normalizeName,
 } from '@modules/auth/presentation/dto/auth-field.rules';
 
 /** HTTP request shape for sign-up. Rules mirror the frontend zod schema exactly. */
@@ -23,11 +24,19 @@ export class SignUpDto {
   @MaxLength(254, { message: 'Email must be at most 254 characters' })
   email!: string;
 
-  @ApiProperty({ example: 'Jane Doe', minLength: 3, maxLength: 100 })
-  @Transform(trimString)
+  @ApiProperty({
+    example: 'Jane Doe',
+    minLength: 3,
+    maxLength: 100,
+    description: 'Letters only (any alphabet), single spaces between words.',
+  })
+  @Transform(normalizeName)
   @IsString({ message: 'Name must be a string' })
   @MinLength(3, { message: 'Name must be at least 3 characters' })
   @MaxLength(100, { message: 'Name must be at most 100 characters' })
+  @Matches(NAME_PATTERN, {
+    message: 'Name can only contain letters and single spaces between words',
+  })
   name!: string;
 
   @ApiProperty({
