@@ -1,4 +1,4 @@
-/* Pill buttons, as on easygenerator.com. */
+/* All visual decisions come from --btn-* tokens (tokens.css). */
 .button {
   position: relative;
   display: inline-flex;
@@ -7,10 +7,10 @@
   gap: var(--space-2);
   min-height: 3rem; /* ≥44px touch target */
   padding: var(--space-3) var(--space-6);
-  border: 1.5px solid transparent;
-  border-radius: var(--radius-pill);
+  border: var(--btn-border-width) solid transparent;
+  border-radius: var(--btn-radius);
   font-size: var(--font-size-md);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--btn-weight);
   letter-spacing: 0.01em;
   line-height: 1;
   text-decoration: none;
@@ -19,12 +19,8 @@
     background-color var(--transition-fast),
     border-color var(--transition-fast),
     color var(--transition-fast),
-    box-shadow var(--transition-normal),
+    box-shadow var(--transition-fast),
     transform var(--transition-fast);
-}
-
-.button:active:not(:disabled) {
-  transform: scale(0.98);
 }
 
 .button:disabled {
@@ -39,28 +35,56 @@
   cursor: progress;
 }
 
-/* Coral with near-black label: brand colour AND WCAG AA (white on coral is only 2.63:1). */
+/* Text + icons on one line (the CSS reset makes svg display:block). */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Trailing icon nudges forward on hover (e.g. an arrow). */
+.label > svg:last-child {
+  transition: transform var(--transition-normal);
+}
+
+.button:hover:not(:disabled) .label > svg:last-child {
+  transform: translateX(3px);
+}
+
+/* Coral with near-black label by default: brand colour AND WCAG AA. */
 .primary {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-  box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--color-primary) 70%, transparent);
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border-color: var(--btn-primary-border);
+  box-shadow: var(--btn-shadow);
 }
 
 .primary:hover:not(:disabled) {
-  background-color: var(--color-primary-hover);
-  box-shadow: 0 10px 28px -8px color-mix(in srgb, var(--color-primary) 80%, transparent);
+  background-color: var(--btn-primary-hover-bg);
+  color: var(--btn-primary-hover-fg);
+  box-shadow: var(--btn-hover-shadow);
+  transform: var(--btn-hover-transform);
+}
+
+.primary:active:not(:disabled) {
+  transform: var(--btn-active-transform);
+  box-shadow: var(--btn-active-shadow);
 }
 
 /* Outline pill, like their "Book a demo". */
 .secondary {
   background-color: transparent;
   color: var(--color-text);
-  border-color: var(--color-text);
+  border-color: var(--btn-secondary-border);
 }
 
 .secondary:hover:not(:disabled) {
   background-color: var(--color-text);
   color: var(--color-bg);
+}
+
+.secondary:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .ghost {

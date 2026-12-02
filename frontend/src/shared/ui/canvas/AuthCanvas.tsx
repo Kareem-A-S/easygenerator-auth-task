@@ -45,6 +45,7 @@ export function AuthCanvas({ children }: { children: ReactNode }) {
         {BLOBS.map((b) => (
           <span key={b} className={`${styles.blob} ${styles[b]}`} />
         ))}
+        <span className={styles.dots} />
         <span className={styles.grain} />
       </div>
       <div className={styles.content}>{children}</div>

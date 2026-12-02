@@ -17,7 +17,8 @@ body {
 h1,
 h2,
 h3 {
-  font-weight: var(--font-weight-black);
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
   letter-spacing: var(--letter-spacing-tight);
   line-height: var(--line-height-tight);
   text-wrap: balance;

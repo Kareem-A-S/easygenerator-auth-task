@@ -1,16 +1,12 @@
 // Runs before first paint so the page never flashes the wrong theme.
+// Light is the default; dark only when the user chose it (persisted).
 // External file (not inline) so the Content-Security-Policy can forbid inline scripts.
 (function () {
+  var theme = 'light';
   try {
-    var stored = localStorage.getItem('theme');
-    var theme =
-      stored === 'light' || stored === 'dark'
-        ? stored
-        : window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light';
-    document.documentElement.dataset.theme = theme;
+    if (localStorage.getItem('theme') === 'dark') theme = 'dark';
   } catch (e) {
-    document.documentElement.dataset.theme = 'light';
+    /* storage blocked: stay on light */
   }
+  document.documentElement.dataset.theme = theme;
 })();

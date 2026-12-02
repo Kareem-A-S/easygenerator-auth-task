@@ -34,6 +34,16 @@
   opacity: calc(var(--blob-opacity) * 0.6);
 }
 
+/* Faint dot grid, fading out from the centre: structure without noise. */
+.dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--dots-color) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%);
+}
+
 /* Fine grain: gives the gradients a tactile, printed feel and hides banding. */
 .grain {
   position: absolute;
