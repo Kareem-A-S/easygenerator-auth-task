@@ -1,21 +1,22 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect } from 'react';
 import { useSessionContext, type SignOutReason } from '@/shared/auth/session-context';
-import { Button } from '@/shared/ui/button/Button';
 import styles from './SignOutOverlay.module.css';
 
 const MESSAGES: Record<SignOutReason, { title: string; body: string }> = {
-  user: { title: 'Signed out', body: 'See you soon 👋' },
-  expired: { title: 'Your session ended', body: 'You’ve been signed out to keep your account safe.' },
-  'other-tab': { title: 'Signed out', body: 'You signed out in another tab, so we did the same here.' },
+  user: { title: 'You’re signed out', body: 'See you next time.' },
+  expired: { title: 'Your session ended', body: 'For your safety, please sign in again.' },
+  'other-tab': { title: 'You’re signed out', body: 'You signed out in another tab.' },
 };
 
-/** How long the message stays before the veil lifts on its own. */
+/** How long the message stays before the veil lifts on its own (the bar shows it). */
 const DWELL_MS = 2200;
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 /**
- * Calm sign-out: a soft veil fades over the page (never a sudden jump or a red error),
- * a gentle message appears, then the veil lifts to reveal the sign-in page.
+ * Calm sign-out: a soft blurred veil, a check that draws itself, a gentle message,
+ * and a thin bar that fills while it waits — then the veil lifts to the sign-in page.
  * Lives in the root layout so it survives the route change happening underneath.
  */
 export function SignOutOverlay() {
@@ -23,19 +24,15 @@ export function SignOutOverlay() {
   const visible = leaving || signOutReason !== null;
   const message = signOutReason ? MESSAGES[signOutReason] : null;
 
-  // Lift the veil automatically once the message has been shown.
   useEffect(() => {
     if (!signOutReason) return;
     const timer = setTimeout(clearSignOutReason, DWELL_MS);
-    return () => clearTimeout(timer);
-  }, [signOutReason, clearSignOutReason]);
-
-  // Escape dismisses early (keyboard users shouldn't have to wait).
-  useEffect(() => {
-    if (!signOutReason) return;
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && clearSignOutReason();
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('keydown', onKey);
+    };
   }, [signOutReason, clearSignOutReason]);
 
   return (
@@ -53,18 +50,57 @@ export function SignOutOverlay() {
             <AnimatePresence>
               {message && (
                 <motion.div
-                  key="card"
-                  className={styles.card}
-                  initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  key="message"
+                  className={styles.message}
+                  initial="hidden"
+                  animate="shown"
+                  exit={{ opacity: 0, y: -8, transition: { duration: 0.3 } }}
+                  variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.08 } } }}
                 >
-                  <p className={styles.title}>{message.title}</p>
-                  <p className={styles.body}>{message.body}</p>
-                  <Button variant="ghost" onClick={clearSignOutReason} className={styles.continue}>
-                    Continue
-                  </Button>
+                  <motion.svg
+                    className={styles.mark}
+                    viewBox="0 0 48 48"
+                    aria-hidden="true"
+                    variants={{ hidden: { scale: 0.6, opacity: 0 }, shown: { scale: 1, opacity: 1 } }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+                  >
+                    <circle cx="24" cy="24" r="22" className={styles.markCircle} />
+                    <motion.path
+                      d="M15 24.5l6.5 6.5L33.5 18"
+                      className={styles.markCheck}
+                      variants={{ hidden: { pathLength: 0 }, shown: { pathLength: 1 } }}
+                      transition={{ duration: 0.5, delay: 0.25, ease: EASE }}
+                    />
+                  </motion.svg>
+                  <motion.p
+                    className={styles.title}
+                    variants={{ hidden: { opacity: 0, y: 10 }, shown: { opacity: 1, y: 0 } }}
+                    transition={{ duration: 0.5, ease: EASE }}
+                  >
+                    {message.title}
+                  </motion.p>
+                  <motion.p
+                    className={styles.body}
+                    variants={{ hidden: { opacity: 0, y: 10 }, shown: { opacity: 1, y: 0 } }}
+                    transition={{ duration: 0.5, ease: EASE }}
+                  >
+                    {message.body}
+                  </motion.p>
+                  <motion.div
+                    className={styles.progress}
+                    aria-hidden="true"
+                    variants={{ hidden: { opacity: 0 }, shown: { opacity: 1 } }}
+                  >
+                    <span className={styles.progressFill} style={{ animationDuration: `${DWELL_MS}ms` }} />
+                  </motion.div>
+                  <motion.button
+                    type="button"
+                    className={styles.skip}
+                    onClick={clearSignOutReason}
+                    variants={{ hidden: { opacity: 0 }, shown: { opacity: 1 } }}
+                  >
+                    Skip
+                  </motion.button>
                 </motion.div>
               )}
             </AnimatePresence>

@@ -1,7 +1,9 @@
 .canvas {
   position: relative;
   min-height: 100dvh;
-  overflow: hidden;
+  /* clip (not hidden): hides blob overflow WITHOUT creating a scroll container,
+     so position: sticky inside the page keeps working. */
+  overflow: clip;
   background: var(--color-bg);
 }
 

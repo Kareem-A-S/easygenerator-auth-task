@@ -5,9 +5,11 @@
   display: grid;
   place-items: center;
   padding: var(--space-4);
-  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
-  backdrop-filter: blur(14px) saturate(120%);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  background:
+    radial-gradient(60% 50% at 50% 45%, color-mix(in srgb, var(--color-peach) 22%, transparent), transparent 70%),
+    color-mix(in srgb, var(--color-bg) 86%, transparent);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
 }
 
 .center {
@@ -15,32 +17,84 @@
   place-items: center;
 }
 
-.card {
+.message {
   display: grid;
   justify-items: center;
-  gap: var(--space-2);
-  max-width: 24rem;
-  padding: var(--space-6) var(--space-8);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  gap: var(--space-3);
   text-align: center;
+}
+
+.mark {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: var(--space-2);
+}
+
+.markCircle {
+  fill: var(--color-primary);
+}
+
+.markCheck {
+  fill: none;
+  stroke: var(--color-on-primary);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-2xl);
   font-weight: var(--font-display-weight);
   letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
 }
 
 .body {
   color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
 }
 
-.continue {
-  margin-top: var(--space-2);
-  min-height: 2.5rem;
+/* Thin bar that fills while the message waits: "this will continue on its own". */
+.progress {
+  width: 7rem;
+  height: 3px;
+  margin-top: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation-name: fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.skip {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.skip:hover {
+  color: var(--color-text);
 }
