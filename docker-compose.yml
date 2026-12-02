@@ -1,5 +1,10 @@
 # Usage: cp .env.example .env  (fill in secrets)  &&  docker compose up --build
-# Ports are bound to 127.0.0.1 so nothing is exposed beyond this machine.
+# Then open http://localhost:8080 — the only published port.
+#
+# Request path:  browser → web (nginx :8080) ─┬─ static SPA
+#                                             └─ /api/* → backend:3000 → mongo:27017
+# backend and mongo are reachable only inside the compose network.
+# Local development (Vite on :5173 calling the API directly): add docker-compose.dev.yml.
 
 services:
   mongo:
@@ -8,8 +13,6 @@ services:
       dockerfile: Dockerfile
     container_name: easygenerator-mongo
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:27017:27017" # host access for local `npm run start:dev`
     volumes:
       - mongo_data:/data/db
     environment:
@@ -31,8 +34,6 @@ services:
       dockerfile: Dockerfile
     container_name: easygenerator-backend
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:3000:3000" # replaced by the nginx frontend proxy in phase 2
     environment:
       NODE_ENV: production
       PORT: 3000
@@ -41,13 +42,25 @@ services:
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
       CORS_ORIGINS: ${CORS_ORIGINS:?set CORS_ORIGINS in .env}
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
-      TRUST_PROXY: 0 # becomes 1 once nginx fronts the API (phase 2)
+      TRUST_PROXY: 1 # exactly one hop: the nginx web container
       AUTH_SIGNIN_LIMIT: ${AUTH_SIGNIN_LIMIT:-5}
       AUTH_SIGNUP_LIMIT: ${AUTH_SIGNUP_LIMIT:-5}
       AUTH_THROTTLE_TTL_MS: ${AUTH_THROTTLE_TTL_MS:-60000}
       LOG_LEVEL: info
     depends_on:
       mongo:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: easygenerator-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      backend:
         condition: service_healthy
 
 volumes:

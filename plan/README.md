@@ -21,7 +21,7 @@
 |------|--------|-------|
 | Backend core | ~75% | Clean architecture, bcrypt, DTOs, JWT guard, `/users/me`, Docker |
 | Backend hardening | ~10% | No throttling, helmet, cookie auth, logging, Swagger |
-| Frontend | ~15% | Design tokens + UI primitives only; no pages/router/API |
+| Frontend | ✅ 100% | Phase 2 complete (2a–2h): pages, auth, design system, Docker + nginx |
 | Tests | ~0% | Placeholder e2e; Jest vs Vitest config conflict |
 | CI/CD | 0% | — |
 | Docs / AI.md | 0% | READMEs are boilerplate |
@@ -85,6 +85,9 @@ Error shape (all errors):
 | 2026-12-03 | Field focus/typing state is **neutral** (ink border, grey halo) — coral/red reserved for errors | A coral active field read like an error |
 | 2026-12-03 | Background blobs **burst out from behind the card** in sync with the headline swoosh, then drift | Signature entrance moment |
 | 2026-12-03 | App page: animated welcome hero → **pinned** "Under the hood" panel, 3 short lines rising from blur (CSS sticky + ScrollTrigger scrub) → subtle sign-off. No emoji, no business-themed content | User preference: attractive, quick, not mirroring their product |
+| 2026-12-03 | **nginx** (non-root `nginx-unprivileged`) serves the SPA + proxies `/api` on one origin (`:8080`); only port published | Same-origin cookie, CSP + security headers, caching, real client IP |
+| 2026-12-03 | Strict CSP: `script-src 'self'`, `style-src 'self'` + `style-src-attr 'unsafe-inline'` (animation libs set style attributes) — verified 0 violations across the full flow | No inline scripts/eval; inline `<style>` still blocked |
+| 2026-12-03 | `docker-compose.dev.yml` overlay publishes API/DB on localhost for Vite dev; base compose is production-like | Reviewer runs one command; dev keeps fast HMR |
 | 2026-12-02 | Per-email lockout → **later** (note only) | IP throttling covers the brief; per-email added if time allows |
 | 2026-12-02 | Each sub-phase verified manually now; automated in phase 3 | Fast feedback now, regression safety later |
 
@@ -100,6 +103,8 @@ Error shape (all errors):
 | 2b | …and for body-less browser POSTs (no Content-Type) → would break logout | frontend API-layer test | only reject a *declared* non-JSON type |
 | 2c | Cross-tab `BroadcastChannel` created once but closed in effect cleanup → dead after StrictMode remount (cross-tab sign-out silently broken in dev, `postMessage` throws) | integration test under StrictMode | create the channel inside the effect |
 | 2c | Devtools stub still bundled in production (`env.isDev` not foldable at build time) | bundle inspection | use `import.meta.env.DEV` directly |
+| 2h | Security headers would have been duplicated on /api (nginx + helmet) | design review of add_header inheritance | headers only in web locations; API keeps helmet's (verified CSP sent once) |
+| 2h | Log check falsely flagged spoofed IPs (pino logs the raw header) | nginx check script | assert nginx appends real IP as last hop; limiter verified unaffected by spoofing |
 | 2g | Scroll-lit statement never finished: progress was tied to page scroll extent, which varies with screen height | user report + opacity sampling at 6 depths, desktop and 375×667 | pinned sticky panel: progress bound to its own tall track → always completes (verified both sizes) |
 | 2g | Sign-out card looked plain | user feedback | boxless message on blurred veil: self-drawing check, title, auto-continue bar, Skip |
 | 2g | Expiry / other-tab sign-out switched route *before* the veil covered the page (visible cut) | sampling veil opacity + path every 100ms in a second tab | same veil-first order as user sign-out |
