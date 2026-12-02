@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { SignUpCommand } from '@modules/auth/application/commands/sign-up.command';
 import {
   PASSWORD_HASHER,
@@ -8,14 +8,13 @@ import {
   USER_REPOSITORY,
   UserRepository,
 } from '@modules/users/domain/repositories/user.repository';
-import {
-  TOKEN_SERVICE,
-  TokenService,
-} from '@shared/auth/token-service.port';
-import { ConflictException } from '@shared/domain/exceptions/domain.exception';
+import { TOKEN_SERVICE, TokenService } from '@shared/auth/token-service.port';
+import { EmailAlreadyExistsException } from '@shared/domain/exceptions/domain.exception';
 
 @Injectable()
 export class SignUpUseCase {
+  private readonly logger = new Logger(SignUpUseCase.name);
+
   constructor(
     @Inject(USER_REPOSITORY) private readonly users: UserRepository,
     @Inject(PASSWORD_HASHER) private readonly hasher: PasswordHasher,
@@ -23,9 +22,10 @@ export class SignUpUseCase {
   ) {}
 
   async execute(command: SignUpCommand) {
-    const existing = await this.users.findByEmail(command.email);
-    if (existing) {
-      throw new ConflictException('A user with this email already exists');
+    // Fast path for a friendly error. The unique index is the real guarantee:
+    // the repository maps a concurrent duplicate insert to the same exception.
+    if (await this.users.findByEmail(command.email)) {
+      throw new EmailAlreadyExistsException();
     }
 
     const passwordHash = await this.hasher.hash(command.password);
@@ -39,10 +39,8 @@ export class SignUpUseCase {
       sub: user.id,
       email: user.email,
     });
+    this.logger.log({ event: 'auth.signed_up', userId: user.id });
 
-    return {
-      accessToken,
-      user: user.toPublic(),
-    };
+    return { accessToken, user: user.toPublic() };
   }
 }

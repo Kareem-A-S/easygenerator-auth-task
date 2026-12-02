@@ -92,7 +92,7 @@ The **token lives somewhere JavaScript can read** (localStorage, sessionStorage,
 ### Production upgrades (mention in README "next steps", don't build now)
 - Short access token (15m) + **refresh token** (httpOnly, rotated, stored hashed in DB, revocable).
 - Server-side revocation list / token version on user for "logout everywhere".
-- Account lockout / progressive delay per email, not just per IP.
+- **Per-email lockout** (planned as a later addition): 5 failed sign-ins per email per 15 min → temporary lock / progressive delay. IP limits alone don't stop distributed attacks on one account.
 - Email verification, breached-password check (HIBP k-anonymity API).
 
 ## Interview talking points

@@ -105,6 +105,7 @@ Also sign with `issuer`/`audience` and verify them.
 - `@SkipThrottle()` on `/health`.
 - 429 returns the standard error shape with `code: "TOO_MANY_REQUESTS"` and `Retry-After` header.
 - Note in README: in-memory store is per-instance; multi-instance → Redis storage (`@nest-lab/throttler-storage-redis`).
+- **Later (note):** per-email lockout — e.g. 5 failed sign-ins per email / 15 min → temporary lock, counted in Mongo or Redis. Stops attackers rotating IPs against one account. Must return the same generic 401/429 so it doesn't leak which emails exist.
 
 ## 6. Validation hardening (DTOs)
 

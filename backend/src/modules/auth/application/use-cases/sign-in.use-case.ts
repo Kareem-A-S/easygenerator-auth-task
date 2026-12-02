@@ -1,4 +1,5 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { SignInCommand } from '@modules/auth/application/commands/sign-in.command';
 import {
   PASSWORD_HASHER,
@@ -8,14 +9,14 @@ import {
   USER_REPOSITORY,
   UserRepository,
 } from '@modules/users/domain/repositories/user.repository';
-import {
-  TOKEN_SERVICE,
-  TokenService,
-} from '@shared/auth/token-service.port';
-import { UnauthorizedDomainException } from '@shared/domain/exceptions/domain.exception';
+import { TOKEN_SERVICE, TokenService } from '@shared/auth/token-service.port';
+import { InvalidCredentialsException } from '@shared/domain/exceptions/domain.exception';
 
 @Injectable()
 export class SignInUseCase {
+  private readonly logger = new Logger(SignInUseCase.name);
+  private dummyHash?: Promise<string>;
+
   constructor(
     @Inject(USER_REPOSITORY) private readonly users: UserRepository,
     @Inject(PASSWORD_HASHER) private readonly hasher: PasswordHasher,
@@ -24,26 +25,31 @@ export class SignInUseCase {
 
   async execute(command: SignInCommand) {
     const user = await this.users.findByEmail(command.email);
-    if (!user) {
-      throw new UnauthorizedDomainException();
-    }
 
-    const valid = await this.hasher.compare(
-      command.password,
-      user.passwordHash,
-    );
-    if (!valid) {
-      throw new UnauthorizedDomainException();
+    // Always pay the bcrypt cost, even for unknown emails, so response time
+    // doesn't reveal which emails are registered.
+    const hash = user?.passwordHash ?? (await this.getDummyHash());
+    const valid = await this.hasher.compare(command.password, hash);
+
+    if (!user || !valid) {
+      this.logger.warn({
+        event: 'auth.signin_failed',
+        reason: user ? 'bad_password' : 'unknown_email',
+      });
+      throw new InvalidCredentialsException();
     }
 
     const accessToken = await this.tokens.sign({
       sub: user.id,
       email: user.email,
     });
+    this.logger.log({ event: 'auth.signed_in', userId: user.id });
 
-    return {
-      accessToken,
-      user: user.toPublic(),
-    };
+    return { accessToken, user: user.toPublic() };
+  }
+
+  private getDummyHash(): Promise<string> {
+    this.dummyHash ??= this.hasher.hash(randomUUID());
+    return this.dummyHash;
   }
 }

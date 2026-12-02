@@ -59,6 +59,21 @@ Error shape (all errors):
   "path": "/api/auth/signup", "timestamp": "2026-12-02T10:00:00.000Z", "requestId": "..." }
 ```
 
+## Decisions log
+
+| Date | Decision | Why |
+|------|----------|-----|
+| 2026-12-02 | Auth token in **httpOnly cookie** (Bearer kept as fallback) | XSS can't steal it; CSRF closed by SameSite=Strict + same-origin + CORS |
+| 2026-12-02 | Keep easygenerator logo + colors, with attribution | Submission is for them; shows product fit |
+| 2026-12-02 | **Jest** (not Vitest) for backend | Project is CommonJS + Jest already wired; AGENTS.md assumes ESM/Vitest — deliberately not followed |
+| 2026-12-02 | Access token **1h, no refresh token** | Time-box; refresh-token rotation listed as next step |
+| 2026-12-02 | Domain errors carry a `code` only; HTTP status mapped in `shared/http/domain-error-status.map.ts` | Domain layer stays transport-agnostic; missing mapping = compile error |
+| 2026-12-02 | Duplicate email → explicit 409 `EMAIL_TAKEN` + unique index + E11000 mapping | Clear UX; race-safe; enumeration risk limited by 3/min signup throttle |
+| 2026-12-02 | **No** per-request user lookup in JWT strategy | Not standard for stateless JWT; short expiry instead; `/me` already 404s for deleted users |
+| 2026-12-02 | `/health` (liveness, no DB) + `/ready` (readiness, Mongo ping) | Orchestrators restart on liveness, route on readiness |
+| 2026-12-02 | Per-email lockout → **later** (note only) | IP throttling covers the brief; per-email added if time allows |
+| 2026-12-02 | Each sub-phase verified manually now; automated in phase 3 | Fast feedback now, regression safety later |
+
 ## Definition of done
 - [ ] Every PDF requirement ticked in [07-submission.md](./07-submission.md)
 - [ ] Every row in the security matrix in [03-security.md](./03-security.md) has code **and** a test
