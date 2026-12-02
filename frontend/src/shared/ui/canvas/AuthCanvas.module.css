@@ -12,25 +12,34 @@
   pointer-events: none;
 }
 
-.blob {
+.slot {
   position: absolute;
   width: clamp(18rem, 42vw, 40rem);
   aspect-ratio: 1;
+  will-change: transform, opacity;
+}
+
+.blob {
+  position: absolute;
+  inset: 0;
   border-radius: 46% 54% 58% 42% / 44% 46% 54% 56%; /* organic, not a perfect circle */
+  background: var(--blob-color);
   filter: blur(clamp(40px, 6vw, 90px));
   opacity: var(--blob-opacity);
   will-change: transform;
-  transition: opacity var(--duration-slow) var(--ease-out);
 }
 
-.b1 { top: -12%; left: -10%; background: var(--blob-1); }
-.b2 { top: 30%; right: -14%; background: var(--blob-2); }
-.b3 { bottom: -18%; left: 18%; background: var(--blob-3); }
+.b1 { top: -12%; left: -10%; --blob-color: var(--blob-1); }
+.b2 { top: 30%; right: -14%; --blob-color: var(--blob-2); }
+.b3 { bottom: -18%; left: 18%; --blob-color: var(--blob-3); }
 .b4 {
   top: 8%;
   right: 26%;
   width: clamp(10rem, 20vw, 18rem);
-  background: var(--blob-4);
+  --blob-color: var(--blob-4);
+}
+
+.b4 .blob {
   opacity: calc(var(--blob-opacity) * 0.6);
 }
 

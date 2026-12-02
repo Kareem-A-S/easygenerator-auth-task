@@ -17,7 +17,7 @@
 }
 
 .wrapper:focus-within .icon {
-  color: var(--input-focus-border-color);
+  color: var(--input-focus-icon-color);
 }
 
 .input {
