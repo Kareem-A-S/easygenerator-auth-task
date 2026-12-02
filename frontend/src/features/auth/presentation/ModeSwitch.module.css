@@ -1,0 +1,52 @@
+.switch {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+}
+
+.option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem; /* 44px touch target */
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  transition: color var(--transition-normal);
+}
+
+.option:hover {
+  color: var(--color-text);
+}
+
+.option[aria-current='page'] {
+  color: var(--color-text);
+}
+
+.pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--color-border);
+}
+
+.label {
+  position: relative; /* above the pill */
+  white-space: nowrap;
+}
+
+/* Very narrow phones (≈320px): tighter tabs so labels never wrap. */
+@container (max-width: 17rem) {
+  .option {
+    padding-inline: var(--space-1);
+    font-size: var(--font-size-xs);
+  }
+}

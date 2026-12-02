@@ -99,6 +99,10 @@ Error shape (all errors):
 | 2b | …and for body-less browser POSTs (no Content-Type) → would break logout | frontend API-layer test | only reject a *declared* non-JSON type |
 | 2c | Cross-tab `BroadcastChannel` created once but closed in effect cleanup → dead after StrictMode remount (cross-tab sign-out silently broken in dev, `postMessage` throws) | integration test under StrictMode | create the channel inside the effect |
 | 2c | Devtools stub still bundled in production (`env.isDev` not foldable at build time) | bundle inspection | use `import.meta.env.DEV` directly |
+| 2f | Submit focused the wrong field: RHF focuses by *registration* order, and Name registers last (appears on mode switch) | browser keyboard test | focus first `[aria-invalid]` in DOM order |
+| 2f | Element-less child routes (used only for matching/titles) made React Router warn in the dev console | integration test stderr | explicit `element: null` |
+| 2f | Single 500 KB+ JS bundle | build warning | route-level code splitting (lazy pages) |
+| 2f | "Create account" tab label wrapped at 320px | iframe at 320px | `nowrap` + container query |
 | 2e | Burst animation: blobs invisible during flight (GSAP opacity fought a CSS transition + StrictMode double effect read a mid-transition value) | sampling opacity every 200ms in the browser | burst on a wrapper, drift on the inner blob — no shared properties |
 | 2e | Button text + trailing icon wrapped onto two lines (CSS reset makes svg block) | dark-mode screenshot | flex label wrapper |
 | 2e | First token pass failed WCAG on 3 pairs (light success text, focus ring, input outline) | contrast script over every token pair | darkened each to pass |

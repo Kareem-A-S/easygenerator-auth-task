@@ -1,0 +1,33 @@
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  width: min(100% - 2 * var(--space-4), 28rem);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding-block: var(--space-6) var(--space-10);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-6);
+}
+
+/* Tall screens: centre the composition vertically instead of hugging the top. */
+@media (min-height: 860px) {
+  .page {
+    align-content: center;
+    padding-block: var(--space-8);
+  }
+}
