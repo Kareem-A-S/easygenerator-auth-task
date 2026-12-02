@@ -1,22 +1,21 @@
+.text-xs {
+  font-size: var(--font-size-xs);
+}
+
 .text-sm {
   font-size: var(--font-size-sm);
-  line-height: var(--line-height-normal);
 }
 
 .text-md {
   font-size: var(--font-size-md);
-  line-height: var(--line-height-normal);
 }
 
 .text-lg {
   font-size: var(--font-size-lg);
-  line-height: var(--line-height-tight);
 }
 
 .text-xl {
   font-size: var(--font-size-xl);
-  line-height: var(--line-height-tight);
-  font-weight: var(--font-weight-semibold);
 }
 
 .text-muted {

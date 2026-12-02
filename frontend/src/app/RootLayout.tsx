@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Outlet, ScrollRestoration, useMatches } from 'react-router-dom';
 import { useSession } from '@/shared/auth/session';
+import { FullPageSpinner } from '@/shared/ui/spinner/FullPageSpinner';
 
 const APP_NAME = 'easygenerator';
 
@@ -34,7 +35,9 @@ export function RootLayout() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Outlet />
+      <Suspense fallback={<FullPageSpinner />}>
+        <Outlet />
+      </Suspense>
       <div className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
         {title ?? ''}
       </div>

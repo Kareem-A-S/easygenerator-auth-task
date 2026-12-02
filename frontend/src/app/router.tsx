@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
 import { ProtectedRoute, PublicOnlyRoute } from '@/app/guards/RouteGuards';
 import { RootLayout, type RouteHandle } from '@/app/RootLayout';
@@ -6,6 +7,14 @@ import { HomePage } from '@/features/home/presentation/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 const handle = (title: string): RouteHandle => ({ title });
+
+// Design-system preview — development only; the import is dropped from production builds.
+const UiPreviewPage = import.meta.env.DEV
+  ? lazy(() => import('@/pages/dev/UiPreviewPage').then((m) => ({ default: m.UiPreviewPage })))
+  : null;
+const devRoutes: RouteObject[] = UiPreviewPage
+  ? [{ path: '_ui', element: <UiPreviewPage />, handle: handle('Design system') }]
+  : [];
 
 /** Exported separately so tests can mount the same tree in a memory router. */
 export const routes: RouteObject[] = [
@@ -24,6 +33,7 @@ export const routes: RouteObject[] = [
         element: <ProtectedRoute />,
         children: [{ path: 'app', element: <HomePage />, handle: handle('Home') }],
       },
+      ...devRoutes,
       { path: '*', element: <NotFoundPage />, handle: handle('Page not found') },
     ],
   },

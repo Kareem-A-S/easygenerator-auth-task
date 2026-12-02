@@ -1,0 +1,60 @@
+.canvas {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  width: clamp(18rem, 42vw, 40rem);
+  aspect-ratio: 1;
+  border-radius: 46% 54% 58% 42% / 44% 46% 54% 56%; /* organic, not a perfect circle */
+  filter: blur(clamp(40px, 6vw, 90px));
+  opacity: var(--blob-opacity);
+  will-change: transform;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.b1 { top: -12%; left: -10%; background: var(--blob-1); }
+.b2 { top: 30%; right: -14%; background: var(--blob-2); }
+.b3 { bottom: -18%; left: 18%; background: var(--blob-3); }
+.b4 {
+  top: 8%;
+  right: 26%;
+  width: clamp(10rem, 20vw, 18rem);
+  background: var(--blob-4);
+  opacity: calc(var(--blob-opacity) * 0.6);
+}
+
+/* Fine grain: gives the gradients a tactile, printed feel and hides banding. */
+.grain {
+  position: absolute;
+  inset: -50%;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme='dark'] .grain {
+  mix-blend-mode: screen;
+}
+
+/* Dark: blobs glow like embers instead of greying out over charcoal. */
+:root[data-theme='dark'] .blob {
+  mix-blend-mode: screen;
+  filter: blur(clamp(48px, 7vw, 110px)) saturate(170%);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+}

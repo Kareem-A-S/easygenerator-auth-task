@@ -2,6 +2,6 @@
   display: inline-block;
   margin-bottom: var(--space-2);
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   color: var(--color-text);
 }

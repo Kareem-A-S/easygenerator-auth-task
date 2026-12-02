@@ -1,10 +1,11 @@
+import { Spinner } from './Spinner';
 import styles from './FullPageSpinner.module.css';
 
-/** Accessible full-page loading state (styled properly in 2e). */
+/** Accessible full-page loading state. */
 export function FullPageSpinner({ label = 'Loading' }: { label?: string }) {
   return (
     <div className={styles.wrapper} role="status" aria-live="polite">
-      <span className={styles.spinner} aria-hidden="true" />
+      <Spinner size="2rem" />
       <span className="visually-hidden">{label}</span>
     </div>
   );

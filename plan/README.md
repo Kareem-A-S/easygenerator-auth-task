@@ -76,6 +76,10 @@ Error shape (all errors):
 | 2026-12-02 | API accepts **JSON bodies only** (415 otherwise) via `JsonOnlyMiddleware` | Closes login-CSRF: HTML forms can't send JSON; cross-site `fetch` JSON hits the CORS allow-list |
 | 2026-12-02 | Name = **letters only** (any alphabet), single spaces between words | User decision; Unicode `\p{L}` keeps non-Latin names valid |
 | 2026-12-02 | Failed sign-ins logged with email as a security audit trail; **hash in production** | Detect attacks on one account; raw email is personal data |
+| 2026-12-02 | Font **Nunito** (self-hosted) as free look-alike of their licensed QanelasSoft | Same rounded, friendly feel; no third-party requests (CSP-safe, private) |
+| 2026-12-02 | Coral buttons use **near-black text** (6.6:1), not white like easygenerator.com (2.63:1 fails AA) | Brand colour kept, WCAG AA met |
+| 2026-12-02 | Focus ring + input outlines darkened (coral-strong, `#8a8a93`) to meet 3:1 non-text contrast | WCAG 1.4.11 |
+| 2026-12-02 | Dark mode: blobs use screen blend + warm tones only | Butter/peach looked muddy-olive over charcoal |
 | 2026-12-02 | Per-email lockout → **later** (note only) | IP throttling covers the brief; per-email added if time allows |
 | 2026-12-02 | Each sub-phase verified manually now; automated in phase 3 | Fast feedback now, regression safety later |
 
@@ -91,6 +95,7 @@ Error shape (all errors):
 | 2b | …and for body-less browser POSTs (no Content-Type) → would break logout | frontend API-layer test | only reject a *declared* non-JSON type |
 | 2c | Cross-tab `BroadcastChannel` created once but closed in effect cleanup → dead after StrictMode remount (cross-tab sign-out silently broken in dev, `postMessage` throws) | integration test under StrictMode | create the channel inside the effect |
 | 2c | Devtools stub still bundled in production (`env.isDev` not foldable at build time) | bundle inspection | use `import.meta.env.DEV` directly |
+| 2e | First token pass failed WCAG on 3 pairs (light success text, focus ring, input outline) | contrast script over every token pair | darkened each to pass |
 | 2d | Tab title + screen-reader announcement said "Home" while the session was still loading — for a page an anonymous visitor never reaches | routing integration test | no title/announcement until guards resolve |
 
 ## Definition of done

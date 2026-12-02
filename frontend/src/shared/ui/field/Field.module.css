@@ -1,20 +1,36 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
   width: 100%;
 }
 
-.hint,
-.error {
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-normal);
+.label {
+  transition: color var(--transition-fast);
+}
+
+/* The label takes the error colour too: errors are never signalled by the border alone. */
+.field[data-invalid] .label {
+  color: var(--color-danger);
 }
 
 .hint {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
   color: var(--color-text-muted);
 }
 
 .error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  overflow: hidden;
+  padding-top: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-danger);
+}
+
+.errorIcon {
+  flex-shrink: 0;
+  margin-top: 0.15em;
 }
