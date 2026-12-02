@@ -19,8 +19,6 @@ coverage/
 .vscode/
 *.swp
 
-# Nest / tooling leftovers
-
 # test artifacts
 *.tsbuildinfo
 
