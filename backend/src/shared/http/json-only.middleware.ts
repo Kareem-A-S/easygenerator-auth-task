@@ -17,9 +17,11 @@ import { NextFunction, Request, Response } from 'express';
 @Injectable()
 export class JsonOnlyMiddleware implements NestMiddleware {
   use(req: Request, _res: Response, next: NextFunction): void {
-    const contentType = req.headers['content-type'];
-
-    if (contentType && !req.is('application/json')) {
+    // HTML forms always declare a (non-JSON) Content-Type, so that is what we refuse.
+    // No Content-Type at all (e.g. a body-less browser POST) is harmless: nothing is parsed.
+    // req.is() → null when there's no body (e.g. GET with a stray header), false on mismatch.
+    const declaresType = req.headers['content-type'] !== undefined;
+    if (declaresType && req.is('application/json') === false) {
       throw new UnsupportedMediaTypeException(
         'Only application/json request bodies are accepted',
       );
