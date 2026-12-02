@@ -11,7 +11,7 @@ const BLOBS = ['b1', 'b2', 'b3', 'b4'] as const;
 const BURST_DELAY_S = 0.35;
 
 /**
- * "Living canvas": brand-colour shapes behind the content, plus dots and grain.
+ * "Living canvas": brand-colour shapes behind the content, plus fine grain.
  * On mount they burst out from behind the card (the screen centre) to their
  * places — in sync with the headline swoosh — then drift slowly (12–22s cycles).
  * Static under reduced motion; GSAP runs on requestAnimationFrame, so it pauses in background tabs.
@@ -83,7 +83,6 @@ export function AuthCanvas({ children, burst = true }: { children: ReactNode; bu
             <span className={styles.blob} />
           </span>
         ))}
-        <span className={styles.dots} />
         <span className={styles.grain} />
       </div>
       <div className={styles.content}>{children}</div>
