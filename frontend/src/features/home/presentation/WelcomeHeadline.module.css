@@ -1,0 +1,17 @@
+.headline {
+  font-size: clamp(2.25rem, 1.4rem + 4vw, 4.5rem);
+  line-height: 1.05;
+}
+
+/* Each word clips its letters so they rise from an invisible baseline. */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em; /* keep descenders (p, l) visible inside the clip */
+  vertical-align: bottom;
+}
+
+.char {
+  display: inline-block;
+  will-change: transform;
+}

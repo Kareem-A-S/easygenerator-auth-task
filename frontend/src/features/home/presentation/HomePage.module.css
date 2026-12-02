@@ -1,0 +1,29 @@
+.shell {
+  display: grid;
+  gap: var(--space-8);
+  width: min(100% - 2 * var(--space-4), 64rem);
+  margin-inline: auto;
+  padding-block: var(--space-5) var(--space-10);
+}
+
+.main {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 44rem;
+}
+
+.eyebrow {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-muted);
+}
+
+.lead {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
