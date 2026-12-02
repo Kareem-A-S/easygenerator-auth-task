@@ -89,6 +89,8 @@ Error shape (all errors):
 | 1 | Form-encoded bodies accepted → login CSRF | smoke test | `JsonOnlyMiddleware` (415) |
 | 2b | That middleware returned 415 for GET with a stray JSON header → would break `/users/me` | frontend API-layer test | only check requests with a body |
 | 2b | …and for body-less browser POSTs (no Content-Type) → would break logout | frontend API-layer test | only reject a *declared* non-JSON type |
+| 2c | Cross-tab `BroadcastChannel` created once but closed in effect cleanup → dead after StrictMode remount (cross-tab sign-out silently broken in dev, `postMessage` throws) | integration test under StrictMode | create the channel inside the effect |
+| 2c | Devtools stub still bundled in production (`env.isDev` not foldable at build time) | bundle inspection | use `import.meta.env.DEV` directly |
 
 ## Definition of done
 - [ ] Every PDF requirement ticked in [07-submission.md](./07-submission.md)
