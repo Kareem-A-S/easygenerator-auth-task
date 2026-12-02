@@ -32,8 +32,11 @@ export class SignInUseCase {
     const valid = await this.hasher.compare(command.password, hash);
 
     if (!user || !valid) {
+      // Security audit trail: lets us spot brute-force attempts on one account.
+      // PRODUCTION: hash the email (e.g. SHA-256) — raw emails are personal data.
       this.logger.warn({
         event: 'auth.signin_failed',
+        email: command.email,
         reason: user ? 'bad_password' : 'unknown_email',
       });
       throw new InvalidCredentialsException();

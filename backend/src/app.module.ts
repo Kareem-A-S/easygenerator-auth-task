@@ -1,4 +1,9 @@
-import { Module } from '@nestjs/common';
+import {
+  MiddlewareConsumer,
+  Module,
+  NestModule,
+  RequestMethod,
+} from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -8,6 +13,7 @@ import { AuthModule } from '@modules/auth/auth.module';
 import { UsersModule } from '@modules/users/users.module';
 import { Env, validateEnv } from '@shared/config/env.validation';
 import { HealthModule } from '@shared/health/health.module';
+import { JsonOnlyMiddleware } from '@shared/http/json-only.middleware';
 import { LoggingModule } from '@shared/logging/logging.module';
 import { AppThrottlerGuard } from '@shared/rate-limit/app-throttler.guard';
 
@@ -49,4 +55,10 @@ mongoose.set('strictQuery', true);
   ],
   providers: [{ provide: APP_GUARD, useClass: AppThrottlerGuard }],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer): void {
+    consumer
+      .apply(JsonOnlyMiddleware)
+      .forRoutes({ path: '*splat', method: RequestMethod.ALL });
+  }
+}
