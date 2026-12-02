@@ -1,20 +1,22 @@
 .shell {
-  display: grid;
-  gap: var(--space-8);
   width: min(100% - 2 * var(--space-4), 64rem);
   margin-inline: auto;
-  padding-block: var(--space-5) var(--space-10);
+  padding-top: var(--space-5);
 }
 
-.main {
-  display: grid;
-  gap: var(--space-8);
-}
-
+/* First screen: headline centred, scroll cue at the bottom. */
 .hero {
   display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: calc(100dvh - 6rem);
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.heroText {
+  display: grid;
+  align-content: center;
   gap: var(--space-3);
-  max-width: 44rem;
+  max-width: 48rem;
 }
 
 .eyebrow {
@@ -23,3 +25,62 @@
   color: var(--color-text-muted);
 }
 
+.lead {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+.scrollCue {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cueLine {
+  position: relative;
+  width: 2px;
+  height: 3rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+
+.cueLine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-primary);
+  transform: translateY(-100%);
+  animation: cue 1.8s var(--ease-in-out) infinite;
+}
+
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  60% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding-block: var(--space-8) var(--space-10);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
