@@ -1,13 +1,23 @@
+# Keep the build context small and free of secrets.
 node_modules
 dist
 coverage
 .git
 .gitignore
 *.md
+*.log
+
+# Never bake env files or keys into the image — config comes from the runtime environment
 .env
-.env.local
+.env.*
+*.pem
+*.key
+
+# Tests aren't part of the runtime image
 test
 **/*.spec.ts
+
+# AI agent guidance
 .agents
 .claude
 AGENTS.md
