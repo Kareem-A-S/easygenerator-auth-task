@@ -1,0 +1,21 @@
+# Keep the build context small and free of secrets.
+node_modules
+dist
+coverage
+.git
+.gitignore
+*.log
+README.md
+
+# Never bake env files or keys into the image
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# AI agent guidance
+.agents
+.claude
+AGENTS.md
+CLAUDE.md

@@ -1,0 +1,18 @@
+# Local development overlay: exposes the API and DB on localhost so you can run
+#   cd frontend && npm run dev     (Vite on :5173 proxies /api → :3000)
+#   cd backend  && npm run start:dev  (uses MongoDB on :27017)
+#
+# docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+# Bound to 127.0.0.1 only — never reachable from other machines.
+
+services:
+  mongo:
+    ports:
+      - "127.0.0.1:27017:27017"
+
+  backend:
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      # Vite (:5173) calls the API directly here, not through nginx → no proxy hop to trust.
+      TRUST_PROXY: 0
