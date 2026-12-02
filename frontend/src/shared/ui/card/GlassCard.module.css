@@ -1,10 +1,27 @@
 .card {
-  border: 1px solid var(--color-surface-glass-border);
+  position: relative;
+  border: 1px solid transparent;
   border-radius: var(--radius-xl);
   background: var(--color-surface-glass);
   box-shadow: var(--shadow-card);
   backdrop-filter: blur(24px) saturate(140%);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+/* Thin gradient edge: catches the light at the top, warms toward coral. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--card-edge);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
 }
 
 /* No backdrop-filter support → solid surface keeps text readable. */

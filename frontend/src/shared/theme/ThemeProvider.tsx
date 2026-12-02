@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { ThemeContext, type Theme } from '@/shared/theme/theme-context';
 
@@ -18,25 +18,12 @@ function applyTheme(theme: Theme) {
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Light/dark theme. Defaults to the OS setting until the user picks one (then persisted).
+ * Light/dark theme. Light by default; the user's choice is persisted.
  * Switching runs a circular reveal from the toggle via the View Transitions API,
  * falling back to an instant switch (old browsers / reduced motion).
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
-
-  // Follow OS changes only while the user hasn't chosen explicitly.
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (event: MediaQueryListEvent) => {
-      if (localStorage.getItem(STORAGE_KEY)) return;
-      const next: Theme = event.matches ? 'dark' : 'light';
-      applyTheme(next);
-      setTheme(next);
-    };
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
-  }, []);
 
   const toggleTheme = useCallback<(origin?: { x: number; y: number }) => void>(
     (origin) => {

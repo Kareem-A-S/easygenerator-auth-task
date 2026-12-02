@@ -1,0 +1,92 @@
+/*
+  DEV-ONLY style lab: three candidate visual directions, expressed purely as
+  token overrides on <html data-style="…">. Loaded only by the /_ui page.
+  The chosen one gets folded into tokens.css; this file is then deleted.
+*/
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import '@fontsource-variable/figtree/wght.css';
+@import '@fontsource-variable/outfit/wght.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+
+/* ── A · Editorial ─────────────────────────────────────────────
+   Characterful serif-ish grotesk headings, calm body. Inputs are warm
+   "paper" fields with an ink underline; primary button is ink black
+   (like their "Try free" button) that turns coral on hover. */
+:root[data-style='editorial'] {
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display-weight: 700;
+  --letter-spacing-tight: -0.035em;
+
+  --input-bg: #fff8ee;
+  --input-border-color: var(--color-text);
+  --input-border-width: 0px;
+  --input-border-bottom-width: 2px;
+  --input-radius: 12px 12px 4px 4px;
+  --input-hover-border-color: var(--color-text);
+  --input-focus-bg: #fff1de;
+  --input-focus-border-color: var(--color-coral-strong);
+  --input-focus-shadow: inset 0 -1px 0 var(--color-coral-strong);
+
+  --btn-primary-bg: var(--color-ink);
+  --btn-primary-fg: var(--color-white);
+  --btn-primary-hover-bg: var(--color-primary);
+  --btn-primary-hover-fg: var(--color-ink);
+  --btn-shadow: none;
+  --btn-hover-shadow: 0 12px 28px -12px rgb(252 121 76 / 90%);
+}
+
+:root[data-style='editorial'][data-theme='dark'] {
+  --input-bg: rgb(255 255 255 / 5%);
+  --input-focus-bg: rgb(255 255 255 / 8%);
+  --btn-primary-bg: #f6f2ee;
+  --btn-primary-fg: var(--color-ink);
+}
+
+/* ── B · Sticker ───────────────────────────────────────────────
+   Playful and tactile: ink outlines and hard offset shadows; buttons
+   physically press down. Friendly, confident, very un-"console". */
+:root[data-style='sticker'] {
+  --font-display: 'Outfit Variable', system-ui, sans-serif;
+  --font-sans: 'Outfit Variable', system-ui, sans-serif;
+  --font-display-weight: 700;
+
+  --input-border-color: var(--color-text);
+  --input-border-width: 2px;
+  --input-radius: 14px;
+  --input-hover-border-color: var(--color-text);
+  --input-focus-border-color: var(--color-text);
+  --input-focus-shadow: 4px 4px 0 var(--color-primary);
+  --input-icon-color: var(--color-text);
+
+  --btn-radius: 14px;
+  --btn-border-width: 2px;
+  --btn-primary-border: var(--color-text);
+  --btn-shadow: 4px 4px 0 var(--color-text);
+  --btn-hover-shadow: 6px 6px 0 var(--color-text);
+  --btn-hover-transform: translate(-2px, -2px);
+  --btn-active-transform: translate(3px, 3px);
+  --btn-active-shadow: 1px 1px 0 var(--color-text);
+  --btn-secondary-border: var(--color-text);
+}
+
+/* ── C · Pill ──────────────────────────────────────────────────
+   Closest to easygenerator.com: everything pill-shaped, crisp 1px ink
+   hairlines, flat coral button, no glows. Clean and on-brand. */
+:root[data-style='pill'] {
+  --font-display: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-display-weight: 800;
+  --letter-spacing-tight: -0.04em;
+
+  --input-radius: var(--radius-pill);
+  --input-border-width: 1px;
+  --input-border-color: var(--color-text);
+  --input-hover-border-color: var(--color-text);
+  --input-focus-border-color: var(--color-coral-strong);
+  --input-focus-shadow: 0 0 0 3px rgb(252 121 76 / 28%);
+
+  --btn-border-width: 1px;
+  --btn-shadow: none;
+  --btn-hover-shadow: none;
+}
