@@ -1,0 +1,21 @@
+.section {
+  padding-block: clamp(4rem, 3rem + 8vh, 9rem);
+}
+
+.statement {
+  max-width: 52rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.25rem);
+  font-weight: var(--font-display-weight);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: 1.18;
+  text-wrap: pretty;
+}
+
+.word {
+  will-change: opacity;
+}
+
+.accent {
+  color: var(--color-primary);
+}
