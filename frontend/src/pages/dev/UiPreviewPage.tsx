@@ -34,7 +34,6 @@ export function UiPreviewPage() {
         <h1 className={styles.title}>
           Create your <Swoosh>account</Swoosh>
         </h1>
-        <p className={styles.lead}>Build engaging courses in minutes — no design skills needed.</p>
 
         <GlassCard className={styles.card}>
           <Field
