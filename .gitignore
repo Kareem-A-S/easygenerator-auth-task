@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# builds
+dist/
+build/
+coverage/
+
+# env / secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# logs / OS / IDE
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Nest / tooling leftovers
+
+# test artifacts
+*.tsbuildinfo
+
+# task brief is marked "Internal" — never publish
+Full_Stack_Test_Task_easyGenerator.pdf
