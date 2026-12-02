@@ -84,7 +84,7 @@ Error shape (all errors):
 | 2026-12-03 | Style lab (Editorial / Sticker / Pill) compared live → **kept the original** (Nunito, bordered fields) + field icons + button arrow | Original felt most right; lab removed |
 | 2026-12-03 | Field focus/typing state is **neutral** (ink border, grey halo) — coral/red reserved for errors | A coral active field read like an error |
 | 2026-12-03 | Background blobs **burst out from behind the card** in sync with the headline swoosh, then drift | Signature entrance moment |
-| 2026-12-03 | App page: animated welcome hero → scroll-lit statement about *this app* (GSAP ScrollTrigger) → subtle sign-off. No emoji, no business-themed content | User preference: attractive, quick, not mirroring their product |
+| 2026-12-03 | App page: animated welcome hero → **pinned** "Under the hood" panel, 3 short lines rising from blur (CSS sticky + ScrollTrigger scrub) → subtle sign-off. No emoji, no business-themed content | User preference: attractive, quick, not mirroring their product |
 | 2026-12-02 | Per-email lockout → **later** (note only) | IP throttling covers the brief; per-email added if time allows |
 | 2026-12-02 | Each sub-phase verified manually now; automated in phase 3 | Fast feedback now, regression safety later |
 
@@ -100,7 +100,8 @@ Error shape (all errors):
 | 2b | …and for body-less browser POSTs (no Content-Type) → would break logout | frontend API-layer test | only reject a *declared* non-JSON type |
 | 2c | Cross-tab `BroadcastChannel` created once but closed in effect cleanup → dead after StrictMode remount (cross-tab sign-out silently broken in dev, `postMessage` throws) | integration test under StrictMode | create the channel inside the effect |
 | 2c | Devtools stub still bundled in production (`env.isDev` not foldable at build time) | bundle inspection | use `import.meta.env.DEV` directly |
-| 2g | Scroll-lit statement never finished (31/44 words): end point was past the max scroll position | sampling word opacity at 4 scroll positions | end at `center 55%` (always reachable) |
+| 2g | Scroll-lit statement never finished: progress was tied to page scroll extent, which varies with screen height | user report + opacity sampling at 6 depths, desktop and 375×667 | pinned sticky panel: progress bound to its own tall track → always completes (verified both sizes) |
+| 2g | Sign-out card looked plain | user feedback | boxless message on blurred veil: self-drawing check, title, auto-continue bar, Skip |
 | 2g | Expiry / other-tab sign-out switched route *before* the veil covered the page (visible cut) | sampling veil opacity + path every 100ms in a second tab | same veil-first order as user sign-out |
 | 2g | Single 561 KB core bundle after shared UI landed in both pages | build warning | vendor chunk groups (react / data / motion / gsap / forms) |
 | 2g | Card grid left an empty 3rd column; badges wrapped at 320px | screenshots | 2-column grid, `nowrap` badges, wrapping card header |

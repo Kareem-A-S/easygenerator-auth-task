@@ -6,16 +6,17 @@ import styles from './ScrollStatement.module.css';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const STATEMENT =
-  'Signing up shouldn’t feel like paperwork. So this one checks your details as you type, keeps your session in a cookie no script can touch, slows down anyone guessing passwords, and signs you out like a friend holding the door.';
-
-/** Words that get the brand accent once lit. */
-const ACCENT = new Set(['paperwork.', 'cookie', 'door.']);
+const LINES = [
+  { before: 'Checks your details ', accent: 'as you type', after: '.' },
+  { before: 'Keeps your session in a cookie ', accent: 'no script can touch', after: '.' },
+  { before: 'Signs you out ', accent: 'gently', after: '.' },
+];
 
 /**
- * A statement that lights up word by word as it scrolls through the viewport
- * (GSAP ScrollTrigger, scrubbed to scroll position). Reduced motion: shown fully lit.
- * Screen readers get the sentence once; the per-word spans are aria-hidden.
+ * Pinned scroll moment: a tall section whose inner panel sticks to the viewport
+ * (CSS sticky) while three short lines rise out of a blur, scrubbed to scroll.
+ * The reveal is bound to the section itself, so it always completes — on any screen height.
+ * Reduced motion: normal height, everything visible. Real text throughout (no aria tricks needed).
  */
 export function ScrollStatement() {
   const scope = useRef<HTMLElement>(null);
@@ -24,23 +25,24 @@ export function ScrollStatement() {
     () => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          `.${styles.word}`,
-          { opacity: 0.14 },
-          {
-            opacity: 1,
-            ease: 'none',
-            stagger: 0.1,
-            scrollTrigger: {
-              trigger: scope.current,
-              start: 'top 80%',
-              // Finish when the statement is centred: a point the page can always scroll to,
-              // even though the statement sits near the end of the page.
-              end: 'center 55%',
-              scrub: 0.6,
-            },
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: scope.current,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.6,
           },
-        );
+        });
+        tl.from(`.${styles.eyebrow}`, { opacity: 0, y: 12, duration: 0.4 });
+        gsap.utils.toArray<HTMLElement>(`.${styles.line}`).forEach((line) => {
+          tl.fromTo(
+            line,
+            { opacity: 0.1, y: 28, filter: 'blur(8px)' },
+            { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, ease: 'power2.out' },
+            '>-0.2',
+          );
+        });
+        tl.to({}, { duration: 0.5 }); // short hold with everything lit before the panel releases
       });
       return () => mm.revert();
     },
@@ -48,17 +50,21 @@ export function ScrollStatement() {
   );
 
   return (
-    <section ref={scope} className={styles.section} aria-label="About this app">
-      <p className={styles.statement}>
-        <span className="visually-hidden">{STATEMENT}</span>
-        <span aria-hidden="true">
-          {STATEMENT.split(' ').map((word, i) => (
-            <span key={i} className={`${styles.word} ${ACCENT.has(word) ? styles.accent : ''}`}>
-              {word}{' '}
-            </span>
+    <section ref={scope} className={styles.section} aria-labelledby="under-the-hood">
+      <div className={styles.panel}>
+        <p id="under-the-hood" className={styles.eyebrow}>
+          Under the hood
+        </p>
+        <div className={styles.lines}>
+          {LINES.map((line) => (
+            <p key={line.accent} className={styles.line}>
+              {line.before}
+              <span className={styles.accent}>{line.accent}</span>
+              {line.after}
+            </p>
           ))}
-        </span>
-      </p>
+        </div>
+      </div>
     </section>
   );
 }
