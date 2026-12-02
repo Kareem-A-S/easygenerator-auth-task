@@ -101,7 +101,7 @@ Also sign with `issuer`/`audience` and verify them.
 - `APP_GUARD` → `ThrottlerGuard`.
 - Stricter on auth routes:
   - `POST /auth/signin`: `@Throttle({ default: { limit: 5, ttl: 60_000 } })`
-  - `POST /auth/signup`: `@Throttle({ default: { limit: 3, ttl: 60_000 } })`
+  - `POST /auth/signup`: `@Throttle({ default: { limit: 5, ttl: 60_000 } })`
 - `@SkipThrottle()` on `/health`.
 - 429 returns the standard error shape with `code: "TOO_MANY_REQUESTS"` and `Retry-After` header.
 - Note in README: in-memory store is per-instance; multi-instance → Redis storage (`@nest-lab/throttler-storage-redis`).
@@ -133,7 +133,7 @@ Defense in depth:
 
 - **Sign-in timing / user enumeration**: when user not found, still run `bcrypt.compare(password, DUMMY_HASH)` so both paths take ~the same time; always the same `Invalid email or password` message.
 - **Sign-up race**: catch Mongo `E11000` in `MongoUserRepository.create` → throw `EmailAlreadyExistsException` (409). Keep the pre-check for the friendly path.
-- Sign-up enumeration trade-off: 409 on duplicate email reveals that the account exists. Accepted for UX (document it). Mitigated by the 3/min signup throttle. (Full fix = email verification flow — out of scope.)
+- Sign-up enumeration trade-off: 409 on duplicate email reveals that the account exists. Accepted for UX (document it). Mitigated by the 5/min signup throttle. (Full fix = email verification flow — out of scope.)
 - Strategy `validate()` optionally confirms user still exists (cheap `findById`) — so deleted users' tokens stop working.
 
 ## 9. Error handling

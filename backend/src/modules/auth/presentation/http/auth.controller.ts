@@ -16,7 +16,6 @@ import {
   ApiTooManyRequestsResponse,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
-import { Throttle } from '@nestjs/throttler';
 import { Response } from 'express';
 import { SignInUseCase } from '@modules/auth/application/use-cases/sign-in.use-case';
 import { SignUpUseCase } from '@modules/auth/application/use-cases/sign-up.use-case';
@@ -25,12 +24,7 @@ import { SignUpDto } from '@modules/auth/presentation/dto/sign-up.dto';
 import { AuthResponseDto } from '@modules/users/presentation/dto/user-response.dto';
 import { AuthCookieService } from '@shared/auth/auth-cookie.service';
 import { ErrorResponseDto } from '@shared/http/error-response.dto';
-
-const ONE_MINUTE_MS = 60_000;
-
-/** Stricter than the global limit: these endpoints are brute-force targets. */
-export const SIGN_IN_THROTTLE = { default: { limit: 5, ttl: ONE_MINUTE_MS } };
-export const SIGN_UP_THROTTLE = { default: { limit: 3, ttl: ONE_MINUTE_MS } };
+import { AuthRateLimit } from '@shared/rate-limit/auth-rate-limit.decorator';
 
 @ApiTags('auth')
 @ApiTooManyRequestsResponse({ type: ErrorResponseDto })
@@ -43,7 +37,7 @@ export class AuthController {
   ) {}
 
   @Post('signup')
-  @Throttle(SIGN_UP_THROTTLE)
+  @AuthRateLimit('signup')
   @ApiCreatedResponse({
     type: AuthResponseDto,
     description: 'Account created; sets the httpOnly `access_token` cookie.',
@@ -61,7 +55,7 @@ export class AuthController {
 
   @Post('signin')
   @HttpCode(HttpStatus.OK)
-  @Throttle(SIGN_IN_THROTTLE)
+  @AuthRateLimit('signin')
   @ApiOkResponse({
     type: AuthResponseDto,
     description: 'Signed in; sets the httpOnly `access_token` cookie.',

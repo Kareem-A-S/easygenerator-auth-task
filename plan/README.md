@@ -68,9 +68,11 @@ Error shape (all errors):
 | 2026-12-02 | **Jest** (not Vitest) for backend | Project is CommonJS + Jest already wired; AGENTS.md assumes ESM/Vitest — deliberately not followed |
 | 2026-12-02 | Access token **1h, no refresh token** | Time-box; refresh-token rotation listed as next step |
 | 2026-12-02 | Domain errors carry a `code` only; HTTP status mapped in `shared/http/domain-error-status.map.ts` | Domain layer stays transport-agnostic; missing mapping = compile error |
-| 2026-12-02 | Duplicate email → explicit 409 `EMAIL_TAKEN` + unique index + E11000 mapping | Clear UX; race-safe; enumeration risk limited by 3/min signup throttle |
+| 2026-12-02 | Duplicate email → explicit 409 `EMAIL_TAKEN` + unique index + E11000 mapping | Clear UX; race-safe; enumeration risk limited by 5/min signup throttle |
 | 2026-12-02 | **No** per-request user lookup in JWT strategy | Not standard for stateless JWT; short expiry instead; `/me` already 404s for deleted users |
 | 2026-12-02 | `/health` (liveness, no DB) + `/ready` (readiness, Mongo ping) | Orchestrators restart on liveness, route on readiness |
+| 2026-12-02 | Auth limits **5/min sign-in, 5/min sign-up**, env-configurable (`AUTH_SIGNIN_LIMIT`, `AUTH_SIGNUP_LIMIT`, `AUTH_THROTTLE_TTL_MS`) via `AppThrottlerGuard` + `@AuthRateLimit()` | 3/min too tight for shared office IPs; tune per environment without code changes |
+| 2026-12-02 | DB outage → generic 500 after 5s (`serverSelectionTimeoutMS`) | Fair trade-off; `/ready` reports 503 instantly |
 | 2026-12-02 | Per-email lockout → **later** (note only) | IP throttling covers the brief; per-email added if time allows |
 | 2026-12-02 | Each sub-phase verified manually now; automated in phase 3 | Fast feedback now, regression safety later |
 

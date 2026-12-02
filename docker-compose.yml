@@ -42,6 +42,9 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS:?set CORS_ORIGINS in .env}
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
       TRUST_PROXY: 0 # becomes 1 once nginx fronts the API (phase 2)
+      AUTH_SIGNIN_LIMIT: ${AUTH_SIGNIN_LIMIT:-5}
+      AUTH_SIGNUP_LIMIT: ${AUTH_SIGNUP_LIMIT:-5}
+      AUTH_THROTTLE_TTL_MS: ${AUTH_THROTTLE_TTL_MS:-60000}
       LOG_LEVEL: info
     depends_on:
       mongo:

@@ -2,13 +2,14 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { MongooseModule } from '@nestjs/mongoose';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { ThrottlerModule } from '@nestjs/throttler';
 import mongoose from 'mongoose';
 import { AuthModule } from '@modules/auth/auth.module';
 import { UsersModule } from '@modules/users/users.module';
 import { Env, validateEnv } from '@shared/config/env.validation';
 import { HealthModule } from '@shared/health/health.module';
 import { LoggingModule } from '@shared/logging/logging.module';
+import { AppThrottlerGuard } from '@shared/rate-limit/app-throttler.guard';
 
 // NoSQL-injection defence in depth: any `$`-operator smuggled into a query
 // filter is wrapped in `$eq`, and filters on unknown fields are dropped.
@@ -46,6 +47,6 @@ mongoose.set('strictQuery', true);
     UsersModule,
     AuthModule,
   ],
-  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
+  providers: [{ provide: APP_GUARD, useClass: AppThrottlerGuard }],
 })
 export class AppModule {}
