@@ -1,9 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { NotFoundException } from '@shared/domain/exceptions/domain.exception';
 import {
   USER_REPOSITORY,
   UserRepository,
 } from '@modules/users/domain/repositories/user.repository';
+import { UserNotFoundException } from '@shared/domain/exceptions/domain.exception';
 
 @Injectable()
 export class GetProfileUseCase {
@@ -14,9 +14,8 @@ export class GetProfileUseCase {
   async execute(userId: string) {
     const user = await this.users.findById(userId);
     if (!user) {
-      throw new NotFoundException('User not found');
+      throw new UserNotFoundException();
     }
-
     return user.toPublic();
   }
 }

@@ -1,3 +1,6 @@
+# Usage: cp .env.example .env  (fill in secrets)  &&  docker compose up --build
+# Ports are bound to 127.0.0.1 so nothing is exposed beyond this machine.
+
 services:
   mongo:
     build:
@@ -6,11 +9,15 @@ services:
     container_name: easygenerator-mongo
     restart: unless-stopped
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017" # host access for local `npm run start:dev`
     volumes:
       - mongo_data:/data/db
     environment:
-      MONGO_INITDB_DATABASE: easygenerator
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?set MONGO_ROOT_USERNAME in .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?set MONGO_ROOT_PASSWORD in .env}
+      MONGO_INITDB_DATABASE: ${MONGO_DB:-easygenerator}
+      MONGO_APP_USERNAME: ${MONGO_APP_USERNAME:?set MONGO_APP_USERNAME in .env}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?set MONGO_APP_PASSWORD in .env}
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 10s
@@ -25,13 +32,17 @@ services:
     container_name: easygenerator-backend
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000" # replaced by the nginx frontend proxy in phase 2
     environment:
+      NODE_ENV: production
       PORT: 3000
-      MONGODB_URI: mongodb://mongo:27017/easygenerator
-      JWT_SECRET: ${JWT_SECRET:-dev-only-change-me-easygenerator-secret-key}
-      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1d}
-      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      MONGODB_URI: mongodb://${MONGO_APP_USERNAME}:${MONGO_APP_PASSWORD}@mongo:27017/${MONGO_DB:-easygenerator}?authSource=${MONGO_DB:-easygenerator}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env (openssl rand -base64 48)}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
+      CORS_ORIGINS: ${CORS_ORIGINS:?set CORS_ORIGINS in .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      TRUST_PROXY: 0 # becomes 1 once nginx fronts the API (phase 2)
+      LOG_LEVEL: info
     depends_on:
       mongo:
         condition: service_healthy
