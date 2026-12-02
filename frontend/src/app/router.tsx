@@ -1,18 +1,12 @@
-import { lazy } from 'react';
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
 import { ProtectedRoute, PublicOnlyRoute } from '@/app/guards/RouteGuards';
+import { AuthPage, HomePage, UiPreviewPage } from '@/app/lazy-pages';
 import { RootLayout, type RouteHandle } from '@/app/RootLayout';
-import { AuthPage } from '@/features/auth/presentation/AuthPage';
-import { HomePage } from '@/features/home/presentation/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 const handle = (title: string): RouteHandle => ({ title });
 
-// Design-system preview — development only; the import is dropped from production builds.
-const UiPreviewPage = import.meta.env.DEV
-  ? lazy(() => import('@/pages/dev/UiPreviewPage').then((m) => ({ default: m.UiPreviewPage })))
-  : null;
-const devRoutes: RouteObject[] = UiPreviewPage
+const devRoutes: RouteObject[] = import.meta.env.DEV
   ? [{ path: '_ui', element: <UiPreviewPage />, handle: handle('Design system') }]
   : [];
 
@@ -25,8 +19,16 @@ export const routes: RouteObject[] = [
       {
         element: <PublicOnlyRoute />,
         children: [
-          { path: 'signin', element: <AuthPage mode="signin" />, handle: handle('Sign in') },
-          { path: 'signup', element: <AuthPage mode="signup" />, handle: handle('Create account') },
+          {
+            // One persistent page for both URLs: the card morphs between modes instead of
+            // remounting. Child routes only provide matching + titles; AuthPage reads the mode.
+            element: <AuthPage />,
+            children: [
+              // element: null = "renders nothing" (explicit, so React Router doesn't warn).
+              { path: 'signin', element: null, handle: handle('Sign in') },
+              { path: 'signup', element: null, handle: handle('Create account') },
+            ],
+          },
         ],
       },
       {

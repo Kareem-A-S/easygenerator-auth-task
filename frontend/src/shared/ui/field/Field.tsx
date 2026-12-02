@@ -16,7 +16,8 @@ export interface FieldControlProps {
 export type FieldProps = {
   id: string;
   label: string;
-  error?: string;
+  /** Message (string) or rich content, e.g. a message with a link. */
+  error?: ReactNode;
   hint?: ReactNode;
   /** Plain input props, or… */
   inputProps?: Omit<InputProps, 'id' | 'aria-invalid' | 'aria-describedby'>;

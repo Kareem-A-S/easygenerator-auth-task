@@ -1,0 +1,17 @@
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Height-animated wrappers must clip while they grow/shrink. */
+.collapsible {
+  overflow: hidden;
+  /* room for the focus halo so it isn't clipped */
+  margin: -6px;
+  padding: 6px;
+}
+
+.inlineLink {
+  color: inherit;
+  text-decoration: underline;
+}
