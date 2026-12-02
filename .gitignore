@@ -1,26 +1,58 @@
-# dependencies
+# Single source of truth for the whole repo (backend + frontend + infra).
+
+# ── Dependencies ─────────────────────────────────────────────
 node_modules/
+.pnp.*
+*.tgz
 
-# builds
+# ── Build output ─────────────────────────────────────────────
 dist/
+dist-ssr/
 build/
-coverage/
-
-# env / secrets
-.env
-.env.local
-.env.*.local
-!.env.example
-
-# logs / OS / IDE
-*.log
-.DS_Store
-.idea/
-.vscode/
-*.swp
-
-# test artifacts
 *.tsbuildinfo
 
-# task brief is marked "Internal" — never publish
+# ── Tests & coverage ─────────────────────────────────────────
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# ── Secrets & environment ────────────────────────────────────
+# Ignore every env variant (.env, .env.local, .env.production, …);
+# only the documented templates are committed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local-only Docker overrides
+docker-compose.override.yml
+compose.override.yml
+
+# ── Logs & caches ────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+.eslintcache
+.vite/
+tmp/
+
+# ── OS & editors ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.sw?
+*.suo
+
+# ── Task brief is marked "Internal" — never publish ──────────
 Full_Stack_Test_Task_easyGenerator.pdf
