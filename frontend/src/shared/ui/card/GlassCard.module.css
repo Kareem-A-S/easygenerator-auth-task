@@ -1,0 +1,15 @@
+.card {
+  border: 1px solid var(--color-surface-glass-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-glass);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+/* No backdrop-filter support → solid surface keeps text readable. */
+@supports not (backdrop-filter: blur(1px)) {
+  .card {
+    background: var(--color-surface);
+  }
+}

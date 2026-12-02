@@ -1,38 +1,65 @@
+import { CircleAlert } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import type { ReactNode } from 'react';
+import { reveal } from '@/shared/motion/presets';
 import { Input, type InputProps } from '../input/Input';
 import { Label } from '../label/Label';
 import styles from './Field.module.css';
+
+/** Accessibility wiring a field hands to its control. */
+export interface FieldControlProps {
+  id: string;
+  'aria-invalid'?: true;
+  'aria-describedby'?: string;
+}
 
 export type FieldProps = {
   id: string;
   label: string;
   error?: string;
-  hint?: string;
+  hint?: ReactNode;
+  /** Plain input props, or… */
   inputProps?: Omit<InputProps, 'id' | 'aria-invalid' | 'aria-describedby'>;
-  children?: ReactNode;
+  /** …a custom control (e.g. PasswordInput) that receives the a11y wiring. */
+  children?: (control: FieldControlProps) => ReactNode;
 };
 
-export function Field({ id, label, error, hint, inputProps }: FieldProps) {
-  const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
+/**
+ * Label + control + hint + error. Errors are shown with colour, icon, text and
+ * the field's border/label (never colour alone) and are linked via aria-describedby.
+ */
+export function Field({ id, label, error, hint, inputProps, children }: FieldProps) {
+  const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
+  const describedBy = [error && errorId, hint && hintId].filter(Boolean).join(' ') || undefined;
+  const control: FieldControlProps = {
+    id,
+    'aria-invalid': error ? true : undefined,
+    'aria-describedby': describedBy,
+  };
 
   return (
-    <div className={styles.field}>
-      <Label htmlFor={id}>{label}</Label>
-      <Input
-        id={id}
-        aria-invalid={Boolean(error) || undefined}
-        aria-describedby={describedBy}
-        {...inputProps}
-      />
-      {error ? (
-        <p id={`${id}-error`} className={styles.error} role="alert">
-          {error}
-        </p>
-      ) : hint ? (
-        <p id={`${id}-hint`} className={styles.hint}>
+    <div className={styles.field} data-invalid={error ? '' : undefined}>
+      <Label htmlFor={id} className={styles.label}>
+        {label}
+      </Label>
+      {children ? children(control) : <Input {...inputProps} {...control} />}
+      {hint && (
+        <div id={hintId} className={styles.hint}>
           {hint}
-        </p>
-      ) : null}
+        </div>
+      )}
+      {/* Live region stays mounted so screen readers announce errors as they appear. */}
+      <div aria-live="polite">
+        <AnimatePresence initial={false}>
+          {error && (
+            <motion.p key="error" id={errorId} className={styles.error} {...reveal}>
+              <CircleAlert size={16} strokeWidth={2.5} aria-hidden="true" className={styles.errorIcon} />
+              <span>{error}</span>
+            </motion.p>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,28 @@
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem; /* 44px touch target (WCAG 2.5.8) */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-glass);
+  color: var(--color-text);
+  backdrop-filter: blur(12px);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.toggle:hover {
+  border-color: var(--color-border-strong);
+}
+
+.toggle:active {
+  transform: scale(0.94);
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+}

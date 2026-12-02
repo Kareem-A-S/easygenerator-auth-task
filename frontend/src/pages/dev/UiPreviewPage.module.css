@@ -1,0 +1,29 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  width: min(100% - 2 * var(--space-4), 32rem);
+  margin-inline: auto;
+  padding-block: var(--space-8);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

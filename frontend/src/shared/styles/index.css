@@ -1,14 +1,18 @@
-@import "./tokens.css";
-@import "./reset.css";
-@import "./typography.css";
-@import "./global.css";
+/* Self-hosted font (no third-party requests; works under a strict CSP). */
+@import '@fontsource-variable/nunito/wght.css';
+
+@import './tokens.css';
+@import './reset.css';
+@import './typography.css';
+@import './global.css';
 
 /*
   Design system contract (strict):
   1. No UI frameworks (Bootstrap/MUI/Tailwind/etc).
-  2. Colors/spacing/type/radius/shadows: ONLY CSS variables from tokens.css.
+  2. Colors/spacing/type/radius/shadows/motion: ONLY CSS variables from tokens.css.
   3. Shared look: ONLY components from @/shared/ui (do not restyle them ad hoc).
   4. Feature CSS (*.module.css) may layout/compose, never invent new brand colors
      or one-off button/input looks — extend tokens/primitives instead.
   5. Raw hex in feature code = violation; add a token first.
+  6. Every colour pair is WCAG 2.2 AA (text 4.5:1, UI outlines 3:1) in both themes.
 */
