@@ -19,11 +19,11 @@ coverage/
 .vscode/
 *.swp
 
-# Nest / tooling leftovers
-backend/.agents/
-backend/.claude/
-backend/AGENTS.md
-backend/CLAUDE.md
+# AI agent guidance files — kept local; AI usage is documented in AI.md only
+**/.agents/
+**/.claude/
+**/AGENTS.md
+**/CLAUDE.md
 
 # test artifacts
 *.tsbuildinfo

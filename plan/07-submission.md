@@ -12,7 +12,7 @@ git init -b main
   notes/                                    # if you keep the AI log private
   ```
 - Already ignored and verified: `.env`, `node_modules/`, `dist/`, `backend/.claude/`, `backend/.agents/`, `AGENTS.md`, `CLAUDE.md`.
-  - Decide: committing the agent guidance files is a *positive* AI.md signal ("this is how I steered the AI"). Consider committing them, or describe them in AI.md.
+  - Decided: agent guidance files (CLAUDE.md, AGENTS.md, .claude/, .agents/) stay local and untracked. Only **AI.md** is submitted; it describes how those files steered the AI.
 - Secret check before first commit:
   ```bash
   git status --ignored        # confirm backend/.env is ignored
