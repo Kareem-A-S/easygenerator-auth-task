@@ -1,3 +1,4 @@
+/** Public user shape returned by the API (never includes the password hash). */
 export interface User {
   id: string;
   email: string;
@@ -5,7 +6,15 @@ export interface User {
   createdAt: string;
 }
 
-export interface AuthSession {
-  accessToken: string;
+export interface AuthResponse {
   user: User;
+}
+
+export interface SignInInput {
+  email: string;
+  password: string;
+}
+
+export interface SignUpInput extends SignInInput {
+  name: string;
 }

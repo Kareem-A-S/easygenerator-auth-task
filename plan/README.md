@@ -79,6 +79,17 @@ Error shape (all errors):
 | 2026-12-02 | Per-email lockout → **later** (note only) | IP throttling covers the brief; per-email added if time allows |
 | 2026-12-02 | Each sub-phase verified manually now; automated in phase 3 | Fast feedback now, regression safety later |
 
+## Issues found by testing (feeds AI.md)
+
+| Phase | Issue (AI-generated code) | Found by | Fix |
+|---|---|---|---|
+| 1 | Sign-in skipped bcrypt for unknown emails → timing leak | review | dummy-hash compare (0.194s vs 0.195s) |
+| 1 | CORS fell back to `origin: true` with credentials | review | required allow-list |
+| 1 | Duplicate sign-up race → 500 | concurrency smoke test | E11000 → 409 |
+| 1 | Form-encoded bodies accepted → login CSRF | smoke test | `JsonOnlyMiddleware` (415) |
+| 2b | That middleware returned 415 for GET with a stray JSON header → would break `/users/me` | frontend API-layer test | only check requests with a body |
+| 2b | …and for body-less browser POSTs (no Content-Type) → would break logout | frontend API-layer test | only reject a *declared* non-JSON type |
+
 ## Definition of done
 - [ ] Every PDF requirement ticked in [07-submission.md](./07-submission.md)
 - [ ] Every row in the security matrix in [03-security.md](./03-security.md) has code **and** a test
