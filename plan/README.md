@@ -80,6 +80,10 @@ Error shape (all errors):
 | 2026-12-02 | Coral buttons use **near-black text** (6.6:1), not white like easygenerator.com (2.63:1 fails AA) | Brand colour kept, WCAG AA met |
 | 2026-12-02 | Focus ring + input outlines darkened (coral-strong, `#8a8a93`) to meet 3:1 non-text contrast | WCAG 1.4.11 |
 | 2026-12-02 | Dark mode: blobs use screen blend + warm tones only | Butter/peach looked muddy-olive over charcoal |
+| 2026-12-03 | **Light theme by default**; dark only when chosen (persisted) | User preference |
+| 2026-12-03 | Style lab (Editorial / Sticker / Pill) compared live → **kept the original** (Nunito, bordered fields) + field icons + button arrow | Original felt most right; lab removed |
+| 2026-12-03 | Field focus/typing state is **neutral** (ink border, grey halo) — coral/red reserved for errors | A coral active field read like an error |
+| 2026-12-03 | Background blobs **burst out from behind the card** in sync with the headline swoosh, then drift | Signature entrance moment |
 | 2026-12-02 | Per-email lockout → **later** (note only) | IP throttling covers the brief; per-email added if time allows |
 | 2026-12-02 | Each sub-phase verified manually now; automated in phase 3 | Fast feedback now, regression safety later |
 
@@ -95,6 +99,8 @@ Error shape (all errors):
 | 2b | …and for body-less browser POSTs (no Content-Type) → would break logout | frontend API-layer test | only reject a *declared* non-JSON type |
 | 2c | Cross-tab `BroadcastChannel` created once but closed in effect cleanup → dead after StrictMode remount (cross-tab sign-out silently broken in dev, `postMessage` throws) | integration test under StrictMode | create the channel inside the effect |
 | 2c | Devtools stub still bundled in production (`env.isDev` not foldable at build time) | bundle inspection | use `import.meta.env.DEV` directly |
+| 2e | Burst animation: blobs invisible during flight (GSAP opacity fought a CSS transition + StrictMode double effect read a mid-transition value) | sampling opacity every 200ms in the browser | burst on a wrapper, drift on the inner blob — no shared properties |
+| 2e | Button text + trailing icon wrapped onto two lines (CSS reset makes svg block) | dark-mode screenshot | flex label wrapper |
 | 2e | First token pass failed WCAG on 3 pairs (light success text, focus ring, input outline) | contrast script over every token pair | darkened each to pass |
 | 2d | Tab title + screen-reader announcement said "Home" while the session was still loading — for a page an anonymous visitor never reaches | routing integration test | no title/announcement until guards resolve |
 

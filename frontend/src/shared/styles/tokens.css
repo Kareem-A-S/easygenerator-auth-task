@@ -128,9 +128,12 @@
   --input-shadow: none;
   --input-hover-border-color: var(--color-text-muted);
   --input-focus-bg: var(--input-bg);
-  --input-focus-border-color: var(--color-focus-ring);
-  --input-focus-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 22%, transparent);
+  /* Typing state is NEUTRAL (ink + soft grey halo): coral/red is reserved for errors,
+     so an active field never looks invalid. Ink border = 18:1, clearly visible. */
+  --input-focus-border-color: var(--color-text);
+  --input-focus-shadow: 0 0 0 4px color-mix(in srgb, var(--color-text) 10%, transparent);
   --input-icon-color: var(--color-text-muted);
+  --input-focus-icon-color: var(--color-text);
 
   --btn-radius: var(--radius-pill);
   --btn-weight: var(--font-weight-bold);
