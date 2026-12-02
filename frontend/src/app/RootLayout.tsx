@@ -1,6 +1,7 @@
 import { Suspense, useEffect } from 'react';
 import { Outlet, ScrollRestoration, useMatches } from 'react-router-dom';
 import { useSession } from '@/shared/auth/session';
+import { SignOutOverlay } from '@/shared/auth/SignOutOverlay';
 import { FullPageSpinner } from '@/shared/ui/spinner/FullPageSpinner';
 
 const APP_NAME = 'easygenerator';
@@ -41,6 +42,7 @@ export function RootLayout() {
       <div className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
         {title ?? ''}
       </div>
+      <SignOutOverlay />
       <ScrollRestoration />
     </>
   );

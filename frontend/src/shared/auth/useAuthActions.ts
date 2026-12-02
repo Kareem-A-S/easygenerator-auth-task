@@ -31,11 +31,8 @@ export function useSignUp() {
   });
 }
 
+/** Calm sign-out (see SessionProvider.signOut); the mutation exposes pending state to buttons. */
 export function useSignOut() {
-  const { endSession } = useSessionContext();
-  return useMutation<void, ApiError, void>({
-    mutationFn: authApi.signOut,
-    // Even if the request fails (offline), the user asked to leave: end the local session.
-    onSettled: () => endSession('user'),
-  });
+  const { signOut } = useSessionContext();
+  return useMutation<void, ApiError, void>({ mutationFn: signOut });
 }

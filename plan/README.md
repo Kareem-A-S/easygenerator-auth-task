@@ -99,6 +99,9 @@ Error shape (all errors):
 | 2b | …and for body-less browser POSTs (no Content-Type) → would break logout | frontend API-layer test | only reject a *declared* non-JSON type |
 | 2c | Cross-tab `BroadcastChannel` created once but closed in effect cleanup → dead after StrictMode remount (cross-tab sign-out silently broken in dev, `postMessage` throws) | integration test under StrictMode | create the channel inside the effect |
 | 2c | Devtools stub still bundled in production (`env.isDev` not foldable at build time) | bundle inspection | use `import.meta.env.DEV` directly |
+| 2g | Expiry / other-tab sign-out switched route *before* the veil covered the page (visible cut) | sampling veil opacity + path every 100ms in a second tab | same veil-first order as user sign-out |
+| 2g | Single 561 KB core bundle after shared UI landed in both pages | build warning | vendor chunk groups (react / data / motion / gsap / forms) |
+| 2g | Card grid left an empty 3rd column; badges wrapped at 320px | screenshots | 2-column grid, `nowrap` badges, wrapping card header |
 | 2f | Submit focused the wrong field: RHF focuses by *registration* order, and Name registers last (appears on mode switch) | browser keyboard test | focus first `[aria-invalid]` in DOM order |
 | 2f | Element-less child routes (used only for matching/titles) made React Router warn in the dev console | integration test stderr | explicit `element: null` |
 | 2f | Single 500 KB+ JS bundle | build warning | route-level code splitting (lazy pages) |
