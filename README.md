@@ -91,18 +91,30 @@ Full list with comments: [`.env.example`](./.env.example) (Docker) and [`backend
 
 ---
 
-## API
+## Routes
 
-Base path `/api`. Interactive docs (Swagger) at **http://localhost:8080/api/docs**. Turned on by `API_DOCS_ENABLED=true` in `.env.example`; off by default when `NODE_ENV=production`.
+### Pages (frontend)
 
-| Method | Path | Auth | Success | Errors |
-|---|---|---|---|---|
-| `POST` | `/auth/signup` | — | `201` `{ user }` + sets cookie | `400` validation · `409` email taken · `429` |
-| `POST` | `/auth/signin` | — | `200` `{ user }` + sets cookie | `400` · `401` invalid credentials · `429` |
-| `POST` | `/auth/logout` | — | `204` + clears cookie | — |
-| `GET` | `/users/me` | Cookie or Bearer | `200` `{ id, email, name, createdAt }` | `401` |
-| `GET` | `/health` | — | `200` process is up | — |
-| `GET` | `/ready` | — | `200` MongoDB reachable | `503` |
+| Route | Page | Access |
+|---|---|---|
+| `/` | Redirects to `/app` (and from there to `/signin` if signed out) | Everyone |
+| `/signin` | Sign in | Signed-out users (signed-in users go to `/app`) |
+| `/signup` | Create an account | Signed-out users |
+| `/app` | "Welcome to the application." + sign out | **Signed-in only** (others go to `/signin`) |
+| anything else | 404 page | Everyone |
+
+### API (backend)
+
+| Method | Route | What it does | Auth |
+|---|---|---|---|
+| `POST` | `/api/auth/signup` | Create an account, sign in (sets the cookie) | — |
+| `POST` | `/api/auth/signin` | Sign in (sets the cookie) | — |
+| `POST` | `/api/auth/logout` | Sign out (clears the cookie) | — |
+| `GET` | `/api/users/me` | The signed-in user's profile: the **protected endpoint** | Cookie or Bearer token |
+| `GET` | `/api/health` | The API is running | — |
+| `GET` | `/api/ready` | The API can reach MongoDB | — |
+
+**API documentation: Swagger.** Every API route is documented with Swagger, generated from the code itself (request fields and their rules, responses, status codes), so it always matches what the API really does. Open **http://localhost:8080/api/docs** to browse it and call any route with *Try it out*. It's enabled by `API_DOCS_ENABLED=true` in `.env.example` and off by default in production.
 
 Every error has the same shape (internals never leak):
 
@@ -155,41 +167,29 @@ Backend modules follow clean architecture: use-cases depend on ports (interfaces
 
 ## Security
 
-| Threat | Defence | Where |
-|---|---|---|
-| Token theft via XSS | JWT in an **httpOnly** cookie (`SameSite=Strict`, `Path=/api`); never in JS storage | `shared/auth/auth-cookie.service.ts` |
-| XSS | Strict **CSP** (own origin only, no inline scripts); React escaping | `frontend/nginx/security-headers.conf` |
-| CSRF / login CSRF | `SameSite=Strict` + API accepts only JSON bodies (HTML forms get `415`) | `shared/http/json-only.middleware.ts` |
-| Brute force | **5/min** per IP on sign-in and sign-up (configurable), 100/min elsewhere | `shared/rate-limit/` |
-| Spoofed client IP | Exactly one trusted proxy hop (nginx) | `TRUST_PROXY` |
-| Invalid / oversized input | DTO validation with whitelist + unknown fields rejected; 10 kb body limit | `app.setup.ts`, DTOs |
-| NoSQL injection | Mongoose `sanitizeFilter` + `strictQuery`; typed inputs only | `app.module.ts` |
-| Account enumeration | Same message, status **and timing** for unknown email and wrong password (dummy bcrypt compare) | `sign-in.use-case.ts` |
-| Weak passwords | Letter + number + special char, ≥ 8; **bcrypt** hashing | `auth-field.rules.ts` |
-| Duplicate accounts | Unique index; concurrent sign-ups return `409`, never `500` | `mongo-user.repository.ts` |
-| Token forgery | HS256 pinned, issuer + audience checked | `shared/auth/jwt.strategy.ts` |
-| Cross-origin calls | CORS allow-list required at startup | `CORS_ORIGINS` |
-| Clickjacking, sniffing, referrer leaks | `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` (nginx) + helmet (API) | nginx + `app.setup.ts` |
-| Leaking internals | One error format; stack traces and parser messages never returned | `all-exceptions.filter.ts` |
-| Secrets in git | `.env` ignored; only `.env.example` committed | `.gitignore` |
-| Database privileges | App connects as a `readWrite`-only user on its own database | `database/init/01-init.js` |
-| Vulnerable dependencies | Dependabot alerts + weekly grouped updates | `.github/dependabot.yml` |
-
-**Logging** — one compact JSON line per request (`requestId, method, url, ip, status, responseTime`, no headers) plus security events such as `auth.signin_failed` with a reason. Passwords, cookies and tokens are never logged. Emails in security events are labelled to be hashed in production.
-
----
+| Area | How |
+|---|---|
+| **Login token** | Stored in an httpOnly, `SameSite=Strict` cookie: JavaScript can't read it and other sites can't send it |
+| **Brute force** | 5 sign-in / sign-up attempts per minute per IP (configurable) |
+| **Input** | Every field validated on the server; unknown fields and bodies over 10 kb rejected; NoSQL injection blocked |
+| **Passwords** | Letter + number + special character, 8+ chars; hashed with bcrypt |
+| **Sign-in** | Same message and response time for unknown email and wrong password, so registered emails can't be discovered |
+| **Browser** | Strict Content-Security-Policy and security headers (nginx + helmet); CORS allow-list; JSON-only API blocks cross-site form posts |
+| **Errors & logs** | One error format with no internals leaked; compact JSON logs with a request ID; passwords and tokens never logged |
+| **Infrastructure** | Secrets only in `.env` (never committed); least-privilege database user; non-root containers; Dependabot alerts |
 
 ## Testing
 
-| Suite | Tool | Count | Covers |
-|---|---|---|---|
-| Backend unit | Jest | 102 | Use-cases, DTO rules, env validation, cookie, error filter, logging |
-| Backend e2e | Jest + Supertest + in-memory MongoDB 7 | 62 | Real app over HTTP: auth flows, validation, errors, rate limits, security headers, readiness |
-| Frontend | Vitest + Testing Library + MSW | 94 | Schemas, forms, routing/guards, session, sign-out, 404 |
-| Smoke | bash + curl | 31 | The running Docker stack through nginx |
+| Suite | Tool | Tests |
+|---|---|---|
+| Backend unit | Jest | 102 |
+| Backend end-to-end | Jest + Supertest on an in-memory MongoDB 7 | 62 |
+| Frontend | Vitest + Testing Library, with a fake API (MSW) | 94 |
+| Smoke | bash + curl against the running Docker stack | 31 |
 
-- Tests **never touch a developer's database or running backend**: the backend e2e suite starts its own MongoDB; the frontend talks to a fake API (MSW) that fails any unmocked request.
-- Coverage thresholds are enforced (backend unit 90% lines, e2e 90% lines; frontend 85% lines).
+Tests never touch a running app or database, and a run fails if coverage drops below the set minimums.
+
+---
 
 ## CI/CD
 
