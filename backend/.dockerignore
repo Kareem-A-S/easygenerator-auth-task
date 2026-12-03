@@ -16,4 +16,3 @@ coverage
 # Tests aren't part of the runtime image
 test
 **/*.spec.ts
-

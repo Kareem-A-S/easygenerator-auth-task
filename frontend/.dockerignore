@@ -5,7 +5,7 @@ coverage
 .git
 .gitignore
 *.log
-README.md
+*.md
 
 # Never bake env files or keys into the image
 .env
@@ -13,4 +13,3 @@ README.md
 !.env.example
 *.pem
 *.key
-
