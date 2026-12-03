@@ -19,13 +19,13 @@
 
 | Area | Status | Notes |
 |------|--------|-------|
-| Backend core | ~75% | Clean architecture, bcrypt, DTOs, JWT guard, `/users/me`, Docker |
-| Backend hardening | ~10% | No throttling, helmet, cookie auth, logging, Swagger |
+| Backend core | ✅ 100% | Clean architecture, bcrypt, DTOs, JWT guard, `/users/me`, Docker |
+| Backend hardening | ✅ 100% | Phase 1 complete: cookie auth, rate limits, validation, CSRF/injection defences, error format, logging, Swagger, health/readiness |
 | Frontend | ✅ 100% | Phase 2 complete (2a–2h): pages, auth, design system, Docker + nginx |
-| Tests | ✅ 100% | Phase 3 complete: backend 98 unit + 59 e2e, frontend 94, smoke 15 + 13; coverage gates enforced |
+| Tests | ✅ 100% | Phase 3 complete: backend 102 unit + 62 e2e, frontend 94, smoke 15 + 16; coverage gates enforced |
 | CI/CD | ✅ 100% | Phase 4 complete: GitHub Actions (3 jobs, green), Dependabot updates + alerts |
-| Docs / AI.md | 0% | READMEs are boilerplate |
-| Git / repo | 0% | Not a git repository yet |
+| Docs / AI.md | ✅ 100% | Phase 5 complete: root + package READMEs, AI.md, Swagger reachable in Docker |
+| Submission | ⏳ | Phase 6: setup script + fresh-clone run + PDF check done; repo still private |
 
 ## Execution order (time-boxed)
 

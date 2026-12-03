@@ -25,7 +25,7 @@ Sign-up, sign-in and a protected app page — **React + TypeScript** frontend, *
 
 ## Quick start (Docker)
 
-Requires **Docker** with Compose v2.
+Requires **Docker** with Compose v2 and **openssl** (preinstalled on macOS and Linux; on Windows use Git Bash or WSL).
 
 ```bash
 ./scripts/setup-env.sh                 # creates .env from .env.example with generated secrets
