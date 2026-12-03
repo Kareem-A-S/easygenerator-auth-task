@@ -83,6 +83,12 @@ export class Env {
   @IsBoolean()
   COOKIE_SECURE?: boolean;
 
+  /** Serve Swagger at /api/docs. Defaults to off in production, on elsewhere. */
+  @IsOptional()
+  @Transform(toBool)
+  @IsBoolean()
+  API_DOCS_ENABLED?: boolean;
+
   /** Number of reverse-proxy hops to trust for the client IP (0 = none). */
   @Transform(toInt)
   @IsInt()
@@ -138,5 +144,6 @@ export function validateEnv(config: Record<string, unknown>): Env {
   }
 
   env.COOKIE_SECURE ??= env.NODE_ENV === NodeEnv.Production;
+  env.API_DOCS_ENABLED ??= env.NODE_ENV !== NodeEnv.Production;
   return env;
 }

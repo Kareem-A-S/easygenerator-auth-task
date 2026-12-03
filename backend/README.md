@@ -8,7 +8,7 @@ Auth API for the task. Running the whole stack, the API reference and the securi
 docker compose -f ../docker-compose.yml -f ../docker-compose.dev.yml up -d mongo   # MongoDB on 127.0.0.1:27017
 cp .env.example .env      # set the Mongo app password and JWT_SECRET
 npm ci
-npm run start:dev         # http://localhost:3000/api · Swagger: /api/docs
+npm run start:dev         # http://localhost:3000/api · Swagger: /api/docs (API_DOCS_ENABLED)
 ```
 
 The app validates its environment at startup and exits with one message per invalid variable.

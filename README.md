@@ -19,7 +19,7 @@ Sign-up, sign-in and a protected app page — **React + TypeScript** frontend, *
 | Logout | `POST /api/auth/logout` · top bar on the app page | e2e · component test |
 | At least one protected endpoint | `GET /api/users/me` (JWT required) | e2e · smoke |
 | MongoDB | Mongoose, unique email index | e2e on a real in-memory MongoDB 7 |
-| Logging, error handling, tests, CI/CD, API docs (bonus) | pino logs · one error format · 254 tests · GitHub Actions · Swagger | See sections below |
+| Logging, error handling, tests, CI/CD, API docs (bonus) | pino logs · one error format · 258 tests · GitHub Actions · Swagger | See sections below |
 
 ---
 
@@ -58,7 +58,7 @@ To work on the backend with hot reload instead of the container:
 ```bash
 docker compose stop backend
 cd backend && cp .env.example .env        # set MONGO app password + JWT_SECRET
-npm ci && npm run start:dev               # http://localhost:3000/api, Swagger at /api/docs
+npm ci && npm run start:dev               # http://localhost:3000/api
 ```
 
 ---
@@ -77,6 +77,7 @@ Full list with comments: [`.env.example`](./.env.example) (Docker) and [`backend
 | `TRUST_PROXY` | Proxy hops to trust for the client IP (`1` behind nginx) | `0` |
 | `AUTH_SIGNIN_LIMIT` / `AUTH_SIGNUP_LIMIT` | Attempts per IP per window | `5` / `5` |
 | `AUTH_THROTTLE_TTL_MS` | Auth rate-limit window | `60000` |
+| `API_DOCS_ENABLED` | Serve Swagger at `/api/docs` | `true` in `.env.example`; off in production unless set |
 
 ## Scripts
 
@@ -96,7 +97,7 @@ Full list with comments: [`.env.example`](./.env.example) (Docker) and [`backend
 
 ## API
 
-Base path `/api`. Interactive docs at **`/api/docs`** (Swagger, disabled in production — run the backend locally to see it).
+Base path `/api`. Interactive docs (Swagger) at **http://localhost:8080/api/docs**. Turned on by `API_DOCS_ENABLED=true` in `.env.example`; off by default when `NODE_ENV=production`.
 
 | Method | Path | Auth | Success | Errors |
 |---|---|---|---|---|
@@ -185,10 +186,10 @@ Backend modules follow clean architecture: use-cases depend on ports (interfaces
 
 | Suite | Tool | Count | Covers |
 |---|---|---|---|
-| Backend unit | Jest | 101 | Use-cases, DTO rules, env validation, cookie, error filter, logging |
-| Backend e2e | Jest + Supertest + in-memory MongoDB 7 | 59 | Real app over HTTP: auth flows, validation, errors, rate limits, security headers, readiness |
+| Backend unit | Jest | 102 | Use-cases, DTO rules, env validation, cookie, error filter, logging |
+| Backend e2e | Jest + Supertest + in-memory MongoDB 7 | 62 | Real app over HTTP: auth flows, validation, errors, rate limits, security headers, readiness |
 | Frontend | Vitest + Testing Library + MSW | 94 | Schemas, forms, routing/guards, session, sign-out, 404 |
-| Smoke | bash + curl | 29 | The running Docker stack through nginx |
+| Smoke | bash + curl | 31 | The running Docker stack through nginx |
 
 - Tests **never touch a developer's database or running backend**: the backend e2e suite starts its own MongoDB; the frontend talks to a fake API (MSW) that fails any unmocked request.
 - Coverage thresholds are enforced (backend unit 90% lines, e2e 90% lines; frontend 85% lines).

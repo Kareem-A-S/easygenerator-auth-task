@@ -46,6 +46,7 @@ services:
       AUTH_SIGNIN_LIMIT: ${AUTH_SIGNIN_LIMIT:-5}
       AUTH_SIGNUP_LIMIT: ${AUTH_SIGNUP_LIMIT:-5}
       AUTH_THROTTLE_TTL_MS: ${AUTH_THROTTLE_TTL_MS:-60000}
+      API_DOCS_ENABLED: ${API_DOCS_ENABLED:-false} # Swagger at /api/docs
       LOG_LEVEL: info
     depends_on:
       mongo:

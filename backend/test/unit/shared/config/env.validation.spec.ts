@@ -18,6 +18,7 @@ describe('validateEnv — fail fast on bad configuration', () => {
       AUTH_SIGNIN_LIMIT: 5,
       AUTH_SIGNUP_LIMIT: 5,
       COOKIE_SECURE: false, // defaults to true only in production
+      API_DOCS_ENABLED: true, // defaults to false only in production
     });
   });
 
@@ -26,6 +27,12 @@ describe('validateEnv — fail fast on bad configuration', () => {
       'http://a.com',
       'http://b.com',
     ]);
+  });
+
+  it('API docs are off in production unless explicitly enabled', () => {
+    expect(validateEnv({ ...base, NODE_ENV: 'production' }).API_DOCS_ENABLED).toBe(false);
+    expect(validateEnv({ ...base, NODE_ENV: 'production', API_DOCS_ENABLED: 'true' }).API_DOCS_ENABLED).toBe(true);
+    expect(validateEnv({ ...base, API_DOCS_ENABLED: 'false' }).API_DOCS_ENABLED).toBe(false);
   });
 
   it('COOKIE_SECURE defaults to true in production', () => {

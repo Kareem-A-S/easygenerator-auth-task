@@ -93,6 +93,7 @@ Error shape (all errors):
 | 2026-12-03 | Test MongoDB pinned to 7.0.14 (production major) instead of the library default 8.2 | Test what we ship |
 | 2026-12-03 | Fixed 4 Dependabot alerts (glob/minimatch, dev-only via @nestjs/cli) with **scoped** npm overrides; prod tree and prod image proven unaffected | Clean Security tab; Jest's older, unaffected glob left alone |
 | 2026-12-03 | Request logs trimmed to `id, method, url, ip, status, responseTime` — no headers | Default pino dumped every request/response header (~2 KB/line); compact lines are cheaper and can't leak cookies |
+| 2026-12-03 | Swagger behind an `API_DOCS_ENABLED` flag (on in `.env.example`, off by default in production) | Reviewers running Docker can see the API docs; production can still hide them |
 | 2026-12-02 | Per-email lockout → **later** (note only) | IP throttling covers the brief; per-email added if time allows |
 | 2026-12-02 | Each sub-phase verified manually now; automated in phase 3 | Fast feedback now, regression safety later |
 

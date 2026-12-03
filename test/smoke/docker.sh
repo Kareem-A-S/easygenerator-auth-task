@@ -35,6 +35,8 @@ check "X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy" 'hdr x-fra
 check "nginx version hidden" '! hdr server | grep -q "[0-9]"'
 get "$W$ASSET" >/dev/null; check "security headers on assets too" 'hdr content-security-policy | grep -q default-src'
 get "$W/api/health" >/dev/null; check "API: CSP sent exactly once (helmet only)" '[ "$(grep -ci "^content-security-policy:" "$H")" = 1 ]'
+s=$(get "$W/api/docs/");     check "API docs (Swagger) reachable through nginx" '[ "$s" = 200 ] && hdr content-type | grep -q text/html'
+s=$(get "$W/api/docs/swagger-ui-bundle.js"); check "API docs assets served" '[ "$s" = 200 ]'
 s=$(get -X POST -H 'Content-Type: application/json' -d "{\"x\":\"$(head -c 20000 /dev/zero | tr '\0' a)\"}" "$W/api/auth/signin")
 check "oversized body stopped at the edge → 413" '[ "$s" = 413 ]'
 

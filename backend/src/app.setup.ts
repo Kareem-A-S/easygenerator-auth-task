@@ -6,7 +6,7 @@ import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { Logger } from 'nestjs-pino';
 import { AUTH_COOKIE_NAME } from '@shared/auth/auth.constants';
-import { Env, NodeEnv } from '@shared/config/env.validation';
+import { Env } from '@shared/config/env.validation';
 import { AllExceptionsFilter } from '@shared/http/all-exceptions.filter';
 import { requestIdMiddleware } from '@shared/http/request-id';
 import { validationExceptionFactory } from '@shared/http/validation.exception';
@@ -52,7 +52,7 @@ export function configureApp(app: NestExpressApplication): void {
   app.useGlobalFilters(new AllExceptionsFilter());
   app.enableShutdownHooks();
 
-  if (config.get('NODE_ENV', { infer: true }) !== NodeEnv.Production) {
+  if (config.get('API_DOCS_ENABLED', { infer: true })) {
     setupSwagger(app);
   }
 }
