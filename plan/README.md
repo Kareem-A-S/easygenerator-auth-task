@@ -22,7 +22,7 @@
 | Backend core | ~75% | Clean architecture, bcrypt, DTOs, JWT guard, `/users/me`, Docker |
 | Backend hardening | ~10% | No throttling, helmet, cookie auth, logging, Swagger |
 | Frontend | ✅ 100% | Phase 2 complete (2a–2h): pages, auth, design system, Docker + nginx |
-| Tests | ~0% | Placeholder e2e; Jest vs Vitest config conflict |
+| Tests | ✅ 100% | Phase 3 complete: backend 98 unit + 59 e2e, frontend 94, smoke 15 + 13; coverage gates enforced |
 | CI/CD | 0% | — |
 | Docs / AI.md | 0% | READMEs are boilerplate |
 | Git / repo | 0% | Not a git repository yet |
