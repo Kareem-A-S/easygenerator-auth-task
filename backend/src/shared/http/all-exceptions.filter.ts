@@ -38,6 +38,9 @@ const CODE_BY_STATUS: Record<number, string> = {
 
 /** Statuses whose library-generated messages are replaced with user-friendly text. */
 const FIXED_MESSAGES: Record<number, string> = {
+  // Nest maps body-parser SyntaxErrors to BadRequestException(err.message): never echo parser text.
+  // (Validation 400s take the RequestValidationException branch and keep their field details.)
+  400: 'Malformed request',
   429: 'Too many requests, please try again later',
   503: 'Service temporarily unavailable',
 };

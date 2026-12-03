@@ -103,6 +103,8 @@ Error shape (all errors):
 | 2b | …and for body-less browser POSTs (no Content-Type) → would break logout | frontend API-layer test | only reject a *declared* non-JSON type |
 | 2c | Cross-tab `BroadcastChannel` created once but closed in effect cleanup → dead after StrictMode remount (cross-tab sign-out silently broken in dev, `postMessage` throws) | integration test under StrictMode | create the channel inside the effect |
 | 2c | Devtools stub still bundled in production (`env.isDev` not foldable at build time) | bundle inspection | use `import.meta.env.DEV` directly |
+| 3c | Malformed JSON echoed the parser's message ("Expected property name… at position 1") — Nest wraps body-parser SyntaxErrors into BadRequestException(err.message); manual smoke only checked the code | e2e error-shape assertion | fixed message for 400s |
+| 3c | Requests failing body parsing had **no requestId** (id assigned by logger middleware, which runs after parsing) | same e2e assertion | dedicated request-id middleware runs first; logger reuses it |
 | 2h | Security headers would have been duplicated on /api (nginx + helmet) | design review of add_header inheritance | headers only in web locations; API keeps helmet's (verified CSP sent once) |
 | 2h | Log check falsely flagged spoofed IPs (pino logs the raw header) | nginx check script | assert nginx appends real IP as last hop; limiter verified unaffected by spoofing |
 | 2g | Scroll-lit statement never finished: progress was tied to page scroll extent, which varies with screen height | user report + opacity sampling at 6 depths, desktop and 375×667 | pinned sticky panel: progress bound to its own tall track → always completes (verified both sizes) |

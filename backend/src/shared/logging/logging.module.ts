@@ -1,23 +1,10 @@
-import { randomUUID } from 'node:crypto';
-import { IncomingMessage, ServerResponse } from 'node:http';
+import { IncomingMessage } from 'node:http';
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { LoggerModule } from 'nestjs-pino';
 import { Env, NodeEnv } from '@shared/config/env.validation';
+import { resolveRequestId } from '@shared/http/request-id';
 
-const REQUEST_ID_HEADER = 'x-request-id';
-const SAFE_REQUEST_ID = /^[\w-]{1,64}$/;
-
-/** Reuse a caller-supplied request id only if it is safe to echo into logs and headers. */
-function genReqId(req: IncomingMessage, res: ServerResponse): string {
-  const incoming = req.headers[REQUEST_ID_HEADER];
-  const id =
-    typeof incoming === 'string' && SAFE_REQUEST_ID.test(incoming)
-      ? incoming
-      : randomUUID();
-  res.setHeader(REQUEST_ID_HEADER, id);
-  return id;
-}
 
 @Module({
   imports: [
@@ -29,7 +16,7 @@ function genReqId(req: IncomingMessage, res: ServerResponse): string {
         return {
           pinoHttp: {
             level: config.get('LOG_LEVEL', { infer: true }),
-            genReqId,
+            genReqId: resolveRequestId, // already set by requestIdMiddleware; reused here
             // Never let credentials reach the logs.
             redact: {
               paths: [

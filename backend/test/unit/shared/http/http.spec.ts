@@ -76,6 +76,11 @@ describe('AllExceptionsFilter — one error contract for everything', () => {
     expect(run(new ServiceUnavailableException()).body.message).toBe('Service temporarily unavailable');
   });
 
+  it('regression: parser text in a 400 (Nest wraps body-parser SyntaxErrors) is never echoed', () => {
+    const { body } = run(new BadRequestException("Expected property name or '}' in JSON at position 1"));
+    expect(body.message).toBe('Malformed request');
+  });
+
   it('body-parser errors (http-errors shape) keep their 4xx status with a generic message', () => {
     expect(run(Object.assign(new Error('entity too large'), { status: 413 })).body).toMatchObject({
       statusCode: 413,
