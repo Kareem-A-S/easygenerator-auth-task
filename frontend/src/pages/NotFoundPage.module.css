@@ -1,0 +1,99 @@
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: min(100% - 2 * var(--space-4), 64rem);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding-block: var(--space-5) var(--space-10);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.main {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.code {
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 3rem + 16vw, 13rem);
+  font-weight: var(--font-display-weight);
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+
+.digit {
+  display: inline-block;
+}
+
+/* The middle zero picks up the brand colour. */
+.digit:nth-child(2) {
+  color: var(--color-primary);
+}
+
+.copy {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: 26rem;
+}
+
+.title {
+  font-size: var(--font-size-xl);
+}
+
+.text {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+/* Same look as the primary pill button (a link, because it navigates). */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--btn-radius);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: var(--btn-shadow);
+  font-weight: var(--btn-weight);
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    box-shadow var(--transition-normal),
+    transform var(--transition-fast);
+}
+
+.back:hover {
+  background: var(--btn-primary-hover-bg);
+  box-shadow: var(--btn-hover-shadow);
+}
+
+.back:active {
+  transform: scale(0.98);
+}
+
+.back svg {
+  transition: transform var(--transition-normal);
+}
+
+.back:hover svg {
+  transform: translateX(-3px);
+}
+
+/* At this font size the default underline (0.38em tall) would rise behind the last "4":
+   keep it flat and close to the baseline so it spans the whole number. */
+.code svg {
+  bottom: -0.06em;
+  height: 0.12em;
+}
