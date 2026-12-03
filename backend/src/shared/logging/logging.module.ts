@@ -4,7 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { LoggerModule } from 'nestjs-pino';
 import { Env, NodeEnv } from '@shared/config/env.validation';
 import { resolveRequestId } from '@shared/http/request-id';
-
+import { serializeReq, serializeRes } from './log-serializers';
 
 @Module({
   imports: [
@@ -17,13 +17,17 @@ import { resolveRequestId } from '@shared/http/request-id';
           pinoHttp: {
             level: config.get('LOG_LEVEL', { infer: true }),
             genReqId: resolveRequestId, // already set by requestIdMiddleware; reused here
-            // Never let credentials reach the logs.
+            // One compact line per request: id, method, url, ip, status, time. No headers.
+            serializers: { req: serializeReq, res: serializeRes },
+            // Never let credentials reach the logs, even if a log call passes them explicitly.
             redact: {
               paths: [
-                'req.headers.authorization',
-                'req.headers.cookie',
-                'res.headers["set-cookie"]',
-                'req.body.password',
+                'password',
+                '*.password',
+                'authorization',
+                '*.authorization',
+                'cookie',
+                '*.cookie',
               ],
               censor: '[REDACTED]',
             },
