@@ -28,12 +28,7 @@ Sign-up, sign-in and a protected app page — **React + TypeScript** frontend, *
 Requires **Docker** with Compose v2.
 
 ```bash
-cp .env.example .env
-openssl rand -hex 24      # → MONGO_ROOT_PASSWORD
-openssl rand -hex 24      # → MONGO_APP_PASSWORD
-openssl rand -base64 48   # → JWT_SECRET
-# paste the three values into .env
-
+./scripts/setup-env.sh                 # creates .env from .env.example with generated secrets
 docker compose up -d --build --wait
 ```
 
@@ -92,6 +87,7 @@ Full list with comments: [`.env.example`](./.env.example) (Docker) and [`backend
 | `npm run typecheck` | `tsc --noEmit` | `tsc -b --noEmit` |
 | `./test/smoke/api.sh` | Smoke test of a running stack (default `localhost:8080`) | |
 | `./test/smoke/docker.sh` | nginx / Docker-specific checks | |
+| `./scripts/setup-env.sh` | Create `.env` with generated secrets (`--force` to regenerate) | |
 
 ---
 
@@ -149,6 +145,7 @@ frontend/src/
   pages/              404 (+ a dev-only UI preview)
   shared/             api client, session, theme, design-system UI, validation rules
 database/init/        creates the least-privilege app user on first start
+scripts/              setup-env.sh (creates .env)
 test/smoke/           smoke tests for a running stack
 ```
 

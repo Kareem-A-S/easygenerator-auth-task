@@ -75,12 +75,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Create .env with throwaway secrets
-        run: |
-          cp .env.example .env
-          sed -i "s|^MONGO_ROOT_PASSWORD=.*|MONGO_ROOT_PASSWORD=$(openssl rand -hex 16)|" .env
-          sed -i "s|^MONGO_APP_PASSWORD=.*|MONGO_APP_PASSWORD=$(openssl rand -hex 16)|" .env
-          sed -i "s|^JWT_SECRET=.*|JWT_SECRET=$(openssl rand -hex 32)|" .env
+      - name: Create .env with throwaway secrets (same script as the README)
+        run: ./scripts/setup-env.sh
 
       - name: Build images and start the stack (waits for health checks)
         run: docker compose up -d --build --wait --wait-timeout 180
