@@ -105,5 +105,11 @@
         "branches": 75
       }
     }
+  },
+  "overrides": {
+    "@nestjs/cli": {
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.8"
+    }
   }
 }
