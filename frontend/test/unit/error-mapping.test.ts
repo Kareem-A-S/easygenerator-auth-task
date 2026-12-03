@@ -7,10 +7,16 @@ import { http } from '@/shared/api/http';
 import { apiError } from '../mocks/handlers';
 import { server } from '../mocks/server';
 
-/** Calls a throwaway endpoint whose response the test controls. */
-async function failWith(response: () => Response) {
+/** Calls a throwaway endpoint whose response the test controls; returns the ApiError it fails with. */
+async function failWith(response: () => Response): Promise<ApiError> {
   server.use(mswHttp.get('*/api/probe', response));
-  return http.get('/api/probe').catch((e: unknown) => e as ApiError);
+  try {
+    await http.get('/api/probe');
+  } catch (error) {
+    if (error instanceof ApiError) return error;
+    throw error;
+  }
+  throw new Error('Expected the request to fail');
 }
 
 describe('toApiError — every failure leaves the HTTP layer as one ApiError', () => {
