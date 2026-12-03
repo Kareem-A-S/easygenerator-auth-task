@@ -23,7 +23,7 @@
 | Backend hardening | ~10% | No throttling, helmet, cookie auth, logging, Swagger |
 | Frontend | ✅ 100% | Phase 2 complete (2a–2h): pages, auth, design system, Docker + nginx |
 | Tests | ✅ 100% | Phase 3 complete: backend 98 unit + 59 e2e, frontend 94, smoke 15 + 13; coverage gates enforced |
-| CI/CD | 0% | — |
+| CI/CD | ✅ 100% | Phase 4 complete: GitHub Actions (3 jobs, green), Dependabot updates + alerts |
 | Docs / AI.md | 0% | READMEs are boilerplate |
 | Git / repo | 0% | Not a git repository yet |
 
@@ -88,6 +88,9 @@ Error shape (all errors):
 | 2026-12-03 | **nginx** (non-root `nginx-unprivileged`) serves the SPA + proxies `/api` on one origin (`:8080`); only port published | Same-origin cookie, CSP + security headers, caching, real client IP |
 | 2026-12-03 | Strict CSP: `script-src 'self'`, `style-src 'self'` + `style-src-attr 'unsafe-inline'` (animation libs set style attributes) — verified 0 violations across the full flow | No inline scripts/eval; inline `<style>` still blocked |
 | 2026-12-03 | `docker-compose.dev.yml` overlay publishes API/DB on localhost for Vite dev; base compose is production-like | Reviewer runs one command; dev keeps fast HMR |
+| 2026-12-03 | CI = **basic + smoke**: backend & frontend jobs (lint, typecheck, tests with coverage gates, build) → Docker stack build + smoke tests. First run green (~3.5 min) | PDF asks for "basic CI/CD"; smoke proves the real deployment shape |
+| 2026-12-03 | Dependabot **version updates** (weekly, grouped) + **alerts on**; automatic security-fix PRs **off** | User decision: be warned, decide fixes manually |
+| 2026-12-03 | Test MongoDB pinned to 7.0.14 (production major) instead of the library default 8.2 | Test what we ship |
 | 2026-12-02 | Per-email lockout → **later** (note only) | IP throttling covers the brief; per-email added if time allows |
 | 2026-12-02 | Each sub-phase verified manually now; automated in phase 3 | Fast feedback now, regression safety later |
 
