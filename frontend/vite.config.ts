@@ -1,6 +1,7 @@
 import path from 'node:path';
 import react from '@vitejs/plugin-react';
-import { defineConfig, loadEnv } from 'vite';
+import { loadEnv } from 'vite';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
@@ -21,6 +22,20 @@ export default defineConfig(({ mode }) => {
           target: env.VITE_API_PROXY_TARGET ?? 'http://127.0.0.1:3000',
           changeOrigin: false,
         },
+      },
+    },
+    test: {
+      environment: 'jsdom',
+      // A real origin so relative /api URLs resolve (and MSW intercepts them).
+      environmentOptions: { jsdom: { url: 'http://localhost:5173/' } },
+      setupFiles: ['./test/setup/setup.ts'],
+      include: ['test/**/*.test.{ts,tsx}'],
+      restoreMocks: true,
+      coverage: {
+        provider: 'v8',
+        include: ['src/**/*.{ts,tsx}'],
+        exclude: ['src/main.tsx', 'src/vite-env.d.ts', 'src/pages/dev/**', 'src/**/*.d.ts'],
+        reportsDirectory: 'coverage',
       },
     },
     build: {
