@@ -71,3 +71,15 @@ npm i -D vitest jsdom @testing-library/react @testing-library/user-event @testin
 - [ ] Backend e2e with mongodb-memory-server
 - [ ] Frontend Vitest setup + specs
 - [ ] Manual smoke checklist run
+
+## Lighthouse (3g) — Docker build, mobile, simulated slow 4G, 4× CPU slowdown
+
+| Category | Score |
+|---|---|
+| Performance | 87 (FCP 2.9 s · LCP 3.3 s · TBT 0 ms · CLS 0) |
+| Accessibility | 100 |
+| Best practices | 93 (expected 401 from the anonymous session check) |
+| SEO | 100 (after adding robots.txt) |
+
+Fixed from the audit: missing robots.txt (fell through to index.html), unsized logo image.
+Accepted: render-blocking theme-init.js (1.2 KB, prevents theme flash); ~130 KB unused JS on sign-in (animation/form libs).

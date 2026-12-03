@@ -1,0 +1,6 @@
+# Auth app: the sign-in page may be indexed; the signed-in area may not.
+User-agent: *
+Allow: /signin
+Allow: /signup
+Disallow: /app
+Disallow: /api/
