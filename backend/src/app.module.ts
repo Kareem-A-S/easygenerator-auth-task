@@ -28,6 +28,8 @@ mongoose.set('strictQuery', true);
       isGlobal: true,
       cache: true,
       envFilePath: ['.env.local', '.env'],
+      // Tests are hermetic: only the env set by the test setup, never a developer's .env.
+      ignoreEnvFile: process.env.NODE_ENV === 'test',
       validate: validateEnv,
     }),
     LoggingModule,
