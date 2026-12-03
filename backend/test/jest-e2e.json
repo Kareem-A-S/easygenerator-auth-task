@@ -1,17 +1,28 @@
 {
+  "rootDir": "..",
+  "roots": [
+    "<rootDir>/test/e2e"
+  ],
+  "testRegex": ".*\\.e2e-spec\\.ts$",
   "moduleFileExtensions": [
     "js",
     "json",
     "ts"
   ],
-  "rootDir": ".",
-  "testEnvironment": "node",
-  "testRegex": ".e2e-spec.ts$",
   "transform": {
-    "^.+\\.(t|j)s$": "ts-jest"
+    "^.+\\.ts$": "ts-jest"
   },
+  "testEnvironment": "node",
   "moduleNameMapper": {
     "^@modules/(.*)$": "<rootDir>/src/modules/$1",
     "^@shared/(.*)$": "<rootDir>/src/shared/$1"
-  }
+  },
+  "globalSetup": "<rootDir>/test/setup/global-setup.ts",
+  "globalTeardown": "<rootDir>/test/setup/global-teardown.ts",
+  "testTimeout": 20000,
+  "collectCoverageFrom": [
+    "src/**/*.ts",
+    "!src/main.ts"
+  ],
+  "coverageDirectory": "coverage/e2e"
 }
