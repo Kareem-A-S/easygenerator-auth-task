@@ -11,11 +11,41 @@ I used AI coding agents throughout this task. Everything below is in the order i
 | 3 | Design system foundation — CSS tokens from Easygenerator colours, reset/global/typography, primitives (`Button`, `Input`, `Label`, `Field`, `BrandLogo`), logo asset | Tokens + primitive CSS/TS | No UI framework; brand colours; insisting on a strict custom design system |
 | 4 | Backend skeleton — NestJS + Mongo auth, Dockerfiles + compose for API/Mongo | First implementation | Nest 11 over Nest 12 |
 | 5 | Backend architecture — `modules/auth`, `modules/users`, `shared`, HTTP DTOs in presentation, plain use-case commands, `@modules` / `@shared` aliases | Rework | Pushing for feature-sliced Clean Architecture after reviewing the first shape |
-| 6 | Backend hardening — httpOnly cookie auth, rate limiting, validation, injection/CSRF defences, error contract, logging, Swagger, health/readiness | Code + tests | Security requirements, cookie over Bearer, rate limits, name/password rules |
-| 7 | Frontend product — routing, auth state, forms, design system, app page, sign-out, 404 (sign-in and sign-up merged into one `features/auth` card) | Code + tests | Look and feel, brand use, every visual iteration, UX rules (neutral typing state, calm sign-out) |
-| 8 | Docker + nginx | Config | Single origin behind nginx, non-root containers |
+| 6 | Backend hardening — httpOnly cookie auth, rate limiting, validation, injection/CSRF defences, error contract, logging, Swagger, health/readiness | Code + tests | The security checklist, every security decision (see below) |
+| 7 | Frontend product — routing, auth state, forms, design system, app page, sign-out, 404 (sign-in and sign-up merged into one `features/auth` card) | Code + tests | Every design and UX decision (see below) |
+| 8 | Docker + nginx | Config | Kept nginx once I understood it as a security layer (one origin, CSP/headers, real client IP), not just caching |
 | 9 | Tests — backend unit + e2e, frontend, smoke scripts | Tests + test infrastructure | Strategy: isolated in-memory DB, fake API (MSW), no shared dev stack |
 | 10 | CI/CD — GitHub Actions, Dependabot | Workflow + config | Scope: basic CI/CD + full-stack smoke test |
+
+### My input on security
+
+- **Defined the checklist** the backend had to meet: rate limiting, data validation, CORS, injection prevention, routing, error handling, password rules, JWT token storage, env-file handling.
+- **Token storage:** I had only used Bearer tokens before. I had the trade-off explained (XSS vs CSRF) and chose an **httpOnly, SameSite=Strict cookie**, with Bearer kept only as a fallback for non-browser clients.
+- **Rate limiting first:** prioritised limits on sign-up and sign-in, raised sign-up from 3 to **5 attempts/min** (3 is too tight for shared office IPs), and had the limits made **configurable via env**. Per-email lockout noted as a later improvement.
+- **Duplicate emails** treated as a must-fix — including the race where two sign-ups arrive at the same time.
+- **HTTP status codes** kept out of the domain layer: domain errors carry a code, mapped to HTTP in one shared place.
+- **Asked whether re-checking the user on every request is industry standard** — it isn't for stateless JWTs; I decided against it and kept a short token lifetime instead.
+- **Readiness:** a `/ready` endpoint that confirms MongoDB is reachable, separate from `/health`.
+- **Asked for a gap review after the backend phase** — that surfaced the login-CSRF hole (HTML form posts), now blocked.
+- **Names letters-only** (no digits or symbols); failed sign-ins logged as a security trail, **labelled to be hashed in production**.
+- **Input behaviour:** no autocorrect/autocapitalize on email and password, but password-manager autocomplete kept.
+- **Dependabot alerts on, automatic fix PRs off** — I want to be warned and decide fixes myself.
+- **Questioned the rate limiter's behaviour** when I was blocked "after one failed password" and suspected a lifetime counter — had it proven from logs and source (it's a rolling 60 s window; my test runs had shared the counter).
+
+### My input on design
+
+- **Pulled the brand colours** from easygenerator.com myself and kept their logo — an original UI on their brand, not a clone of their sign-in.
+- **Light theme by default**, dark mode optional, with a **smooth circular reveal** when switching.
+- **Layout:** one card that morphs between sign-in and sign-up over a softly moving background.
+- **Inputs and buttons felt "too AI / like the AWS console"** — had three alternative styles built side by side, compared them live, and kept the original.
+- **Typing state neutral:** coral while typing read like an error. **Errors use the brand colour closest to red**, on the field's label as well as its border.
+- **Password feedback that feels alive** (GSAP / React Bits level) without being loud.
+- **Background shapes burst out from behind the card** in sync with the headline underline drawing in.
+- **Removed what didn't earn its place:** dotted background, subtitle, the emoji, and business-themed placeholder content on the app page.
+- **Calm sign-out**, never an alarming jump — and I sent back the first version of the sign-out card for looking plain.
+- **App page:** asked for something attractive instead of filler — a short scroll moment — and flagged when its text didn't finish revealing and didn't look right.
+- **Smooth responsiveness at any screen size**, and **accessibility labels/metadata as a standard**, not decoration.
+- **Asked whether a 404 existed** — it was still a placeholder; now styled to match.
 
 ## What prompts or approaches were effective
 
@@ -51,7 +81,7 @@ The full list of issues found during hardening and testing, with how each was fo
 - Cross-tab sign-out was silently broken in development (React StrictMode).
 - After a failed submit, focus jumped to the wrong field.
 - Sign-out after session expiry showed a sudden cut instead of the calm transition.
-- Rework I asked for: kept the brand logo and the original input/button style after dropping or restyling them was suggested; replaced a coral input focus state (looked like an error) with a neutral one; rebuilt the app page twice, removing generated placeholder content.
+- The design rework I asked for is listed under *My input on design* above.
 
 **4. Tests**
 - Malformed JSON leaked the parser's internal message and had no request id — found by the new e2e tests.
