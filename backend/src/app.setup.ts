@@ -8,6 +8,7 @@ import { Logger } from 'nestjs-pino';
 import { AUTH_COOKIE_NAME } from '@shared/auth/auth.constants';
 import { Env, NodeEnv } from '@shared/config/env.validation';
 import { AllExceptionsFilter } from '@shared/http/all-exceptions.filter';
+import { requestIdMiddleware } from '@shared/http/request-id';
 import { validationExceptionFactory } from '@shared/http/validation.exception';
 
 export const API_PREFIX = 'api';
@@ -20,6 +21,9 @@ export function configureApp(app: NestExpressApplication): void {
   const config = app.get(ConfigService<Env, true>);
 
   app.useLogger(app.get(Logger));
+
+  // First middleware: every request gets an id, even ones that fail body parsing.
+  app.use(requestIdMiddleware);
 
   // Client IP comes from X-Forwarded-For only for the number of proxies we
   // actually run behind; otherwise rate limiting could be bypassed by spoofing it.
