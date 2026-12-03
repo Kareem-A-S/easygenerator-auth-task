@@ -127,7 +127,7 @@ Error shape (all errors):
 | 2f | Single 500 KB+ JS bundle | build warning | route-level code splitting (lazy pages) |
 | 2f | "Create account" tab label wrapped at 320px | iframe at 320px | `nowrap` + container query |
 | 2e | Burst animation: blobs invisible during flight (GSAP opacity fought a CSS transition + StrictMode double effect read a mid-transition value) | sampling opacity every 200ms in the browser | burst on a wrapper, drift on the inner blob — no shared properties |
-| 6 | Focus sometimes stayed on the submit button after a server error on slow machines (focus ran on an animation frame, before React drew the error) | flaky CI run | focus moves in an effect after the errors render |
+| 6 | Focus sometimes stayed on the submit button after a server error on slow machines (focus ran on an animation frame, before React drew the error) | flaky CI run | focus request is React state set with the errors, so the form re-renders in the same commit and focuses right after it (a first ref-based fix still failed on CI) |
 | 2e | Button text + trailing icon wrapped onto two lines (CSS reset makes svg block) | dark-mode screenshot | flex label wrapper |
 | 2e | First token pass failed WCAG on 3 pairs (light success text, focus ring, input outline) | contrast script over every token pair | darkened each to pass |
 | 2d | Tab title + screen-reader announcement said "Home" while the session was still loading — for a page an anonymous visitor never reaches | routing integration test | no title/announcement until guards resolve |

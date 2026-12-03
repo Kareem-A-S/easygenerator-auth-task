@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowRight, Lock, Mail, User } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useMemo, useRef, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { Link, useLocation } from 'react-router-dom';
 import { mapAuthError, type FormAlert } from '@/features/auth/domain/auth-errors';
@@ -57,21 +57,18 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
   const password = useWatch({ control, name: 'password' }) ?? '';
 
   /**
-   * Move focus to the first invalid field as it appears on screen — once React has committed
-   * the errors. (A timer or animation frame can fire before that commit on a slow device,
-   * finding no invalid field and leaving focus behind.) setError and this request are batched
-   * into the same render, so the effect below runs exactly on the render that shows the errors.
+   * Move focus to the first invalid field as it appears on screen, once React has committed
+   * the errors. The request is React state, set in the same tick as setError, so this form
+   * re-renders in the very commit that shows the errors and the effect runs right after it.
+   * (A timer/animation frame can fire before that commit; a ref alone wouldn't re-render the
+   * form, because RHF re-renders only the fields whose errors changed.)
    */
-  const focusRequest = useRef<HTMLFormElement | null>(null);
-  const focusFirstInvalid = (form: HTMLFormElement) => {
-    focusRequest.current = form;
-  };
+  const [focusRequest, setFocusRequest] = useState<{ form: HTMLFormElement } | null>(null);
+  const focusFirstInvalid = (form: HTMLFormElement) => setFocusRequest({ form });
   useEffect(() => {
-    const form = focusRequest.current;
-    if (!form) return;
-    focusRequest.current = null;
-    form.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus();
-  });
+    if (!focusRequest) return;
+    focusRequest.form.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus();
+  }, [focusRequest]);
 
   // Mode switch: keep email, clear password (never carry a secret across), reset feedback.
   useEffect(() => {
