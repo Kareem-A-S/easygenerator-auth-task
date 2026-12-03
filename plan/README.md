@@ -103,6 +103,8 @@ Error shape (all errors):
 | 2b | …and for body-less browser POSTs (no Content-Type) → would break logout | frontend API-layer test | only reject a *declared* non-JSON type |
 | 2c | Cross-tab `BroadcastChannel` created once but closed in effect cleanup → dead after StrictMode remount (cross-tab sign-out silently broken in dev, `postMessage` throws) | integration test under StrictMode | create the channel inside the effect |
 | 2c | Devtools stub still bundled in production (`env.isDev` not foldable at build time) | bundle inspection | use `import.meta.env.DEV` directly |
+| 3g+ | 404 page was still the unstyled 2d placeholder (planned for 2e, missed) | user question | styled 404 matching the app |
+| 3g+ | Swoosh underline only drew ~60% of its width: `pathLength` + `non-scaling-stroke` on a stretched SVG computes dashes in different coordinate spaces (visible ≈ 1/stretch) | measuring the SVG box vs. the visible stroke on the 404 | left-to-right clip-path reveal; verified on all 3 swooshes |
 | 3g | `/robots.txt` fell through to index.html (SPA fallback); logo had no intrinsic size | Lighthouse audit | real robots.txt; width/height on images |
 | 3d | MSW 3 silently ignored `onUnhandledRequest` (renamed `onUnhandledFrame`) → unmocked requests would only warn and could hit the real network | typecheck of the test setup | renamed + a test proving unmocked requests fail |
 | 3c | Malformed JSON echoed the parser's message ("Expected property name… at position 1") — Nest wraps body-parser SyntaxErrors into BadRequestException(err.message); manual smoke only checked the code | e2e error-shape assertion | fixed message for 400s |
