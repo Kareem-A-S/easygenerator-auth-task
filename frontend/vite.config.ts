@@ -34,8 +34,18 @@ export default defineConfig(({ mode }) => {
       coverage: {
         provider: 'v8',
         include: ['src/**/*.{ts,tsx}'],
-        exclude: ['src/main.tsx', 'src/vite-env.d.ts', 'src/pages/dev/**', 'src/**/*.d.ts'],
+        // Bootstrap wiring (equivalent providers are mounted by test/utils/render.tsx) and dev-only pages.
+        exclude: [
+          'src/main.tsx',
+          'src/app/App.tsx',
+          'src/app/providers.tsx',
+          'src/vite-env.d.ts',
+          'src/pages/dev/**',
+          'src/**/*.d.ts',
+        ],
         reportsDirectory: 'coverage',
+        // Enforced in CI. Measured ~90% lines; thresholds leave headroom, not a target to chase.
+        thresholds: { lines: 85, statements: 85, functions: 80, branches: 75 },
       },
     },
     build: {

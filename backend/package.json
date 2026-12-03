@@ -96,6 +96,14 @@
       "!src/**/*.port.ts",
       "!src/**/*.command.ts"
     ],
-    "coverageDirectory": "coverage/unit"
+    "coverageDirectory": "coverage/unit",
+    "coverageThreshold": {
+      "global": {
+        "lines": 90,
+        "statements": 90,
+        "functions": 90,
+        "branches": 75
+      }
+    }
   }
 }
